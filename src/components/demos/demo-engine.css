@@ -1,0 +1,363 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   HQ CONNECT — LIVE CURSOR & DEMO CHOREOGRAPHY ENGINE
+   Reverse-engineered split-axis cubic-bezier cursor arcs, tactile ripples,
+   Kanban drag-lift physics, multiplayer carets, and edge-masked marquee.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.hq-demo-scene {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  opacity: 1;
+  transition: opacity 0.36s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hq-demo-scene[data-resetting="true"] {
+  opacity: 0;
+}
+
+.hq-demo-paused,
+.hq-demo-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ── Split-Axis Curved Cursor (Parabolic Human Arc on GPU) ────────────── */
+.hq-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  color: var(--cursor-color, #e84c24);
+  opacity: 0;
+  transform: translate3d(var(--cx, 0px), 0, 0);
+  transition:
+    transform 0.85s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.32s ease;
+  will-change: transform, opacity;
+}
+
+.hq-cursor-point {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  transform: translate3d(0, var(--cy, 0px), 0);
+  transition: transform 0.85s cubic-bezier(0.3, 0.6, 0.25, 1);
+  will-change: transform;
+}
+
+.hq-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.hq-cursor[data-drag="true"],
+.hq-cursor[data-drag="true"] .hq-cursor-point {
+  transition-duration: var(--drag-ms, 900ms), 0.32s;
+  transition-timing-function: cubic-bezier(0.5, 0, 0.2, 1), ease;
+}
+
+.hq-cursor-svg {
+  transform-origin: 2px 2px;
+  filter: drop-shadow(0 2px 4px rgba(16, 24, 40, 0.24));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hq-cursor[data-pressed="true"] .hq-cursor-svg {
+  transform: scale(0.84);
+}
+
+/* Click Ring Ripple */
+.hq-cursor-point::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hq-cursor[data-pressed="true"] .hq-cursor-point::before {
+  animation: hqCursorRipple 0.52s ease-out forwards;
+}
+
+@keyframes hqCursorRipple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.hq-cursor-label {
+  background: var(--cursor-color, #e84c24);
+  color: #ffffff;
+  white-space: nowrap;
+  border-radius: 5px;
+  margin: 18px 0 0 -6px;
+  padding: 2.5px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 10px rgba(16, 24, 40, 0.18);
+}
+
+/* Carried Ghost Card during Kanban Drag */
+.hq-cursor-carry {
+  position: absolute;
+  top: 34px;
+  left: 12px;
+  transform: rotate(-2.5deg);
+  animation: hqCarryIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@keyframes hqCarryIn {
+  0% {
+    opacity: 0;
+    transform: rotate(-2.5deg) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2.5deg) scale(1);
+  }
+}
+
+/* ── Interactive Pose Slots (Hover, Lifted Drag, Draft) ───────────────── */
+.hq-slot {
+  position: relative;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    opacity 0.2s ease;
+}
+
+.hq-slot[data-pose="hover"] {
+  border-color: #d4d4d8;
+  background-color: #fafafa;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.06);
+}
+
+.hq-slot[data-pose="lifted"] {
+  z-index: 20;
+  transform: rotate(-2.5deg) scale(1.03);
+  box-shadow:
+    0 18px 36px rgba(16, 24, 40, 0.16),
+    0 6px 12px rgba(16, 24, 40, 0.08);
+}
+
+/* ── Live Collaboration & Micro-Choreography Primitives ───────────────── */
+.hq-input-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: hqCaretBlink 0.95s step-end infinite;
+}
+
+@keyframes hqCaretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hq-doc-caret {
+  position: relative;
+  display: inline-block;
+  width: 2px;
+  height: 1.18em;
+  margin: 0 1px;
+  vertical-align: -0.22em;
+  background: var(--caret-color, #10b981);
+  animation: hqPopIn 0.3s ease-out both;
+}
+
+.hq-doc-caret > span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 1px;
+  padding: 1.5px 5px;
+  border-radius: 4px 4px 4px 0;
+  background: var(--caret-color, #10b981);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hq-doc-selection {
+  background-image: linear-gradient(var(--sel-tint, rgba(232, 76, 36, 0.16)), var(--sel-tint, rgba(232, 76, 36, 0.16)));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 3px;
+  transition: background-size 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hq-doc-selection[data-selected="true"] {
+  background-size: 100% 100%;
+}
+
+.hq-arrive {
+  animation: hqArrive 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hqArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hq-pop {
+  animation: hqPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes hqPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hq-expand {
+  overflow: hidden;
+  animation: hqExpand 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hqExpand {
+  0% {
+    opacity: 0;
+    max-height: 0;
+  }
+  100% {
+    opacity: 1;
+    max-height: 180px;
+  }
+}
+
+.hq-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0.05) 0%,
+    rgba(232, 76, 36, 0.18) 50%,
+    rgba(24, 24, 27, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: hqShimmer 1.6s linear infinite;
+}
+
+@keyframes hqShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ── 3D Perspective Hero Stage Entrance (Edworking heroRise) ──────────── */
+.hq-hero-perspective {
+  perspective: 1400px;
+}
+
+.hq-hero-rise {
+  transform-origin: center top;
+  animation: hqHeroRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+@keyframes hqHeroRise {
+  0% {
+    opacity: 0;
+    transform: rotateX(10deg) translateY(22px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+/* ── Seamless Edge-Faded Feature Marquee ──────────────────────────────── */
+.hq-feature-marquee {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.hq-feature-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hqFeatureMarquee var(--marquee-duration, 145s) linear infinite;
+}
+
+.hq-feature-marquee:hover .hq-feature-marquee-track,
+.hq-feature-marquee:focus-within .hq-feature-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hqFeatureMarquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── Constellation Ambient Drift ──────────────────────────────────────── */
+@keyframes hqFormDrift {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(var(--form-turn, -14deg));
+  }
+  100% {
+    transform: translate3d(16px, 14px, 0) rotate(calc(var(--form-turn, -14deg) + 10deg));
+  }
+}
+
+@keyframes hqSymbolDrift {
+  0% {
+    transform: translate3d(-5px, 7px, 0) rotate(var(--symbol-tilt, -4deg));
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0) rotate(calc(var(--symbol-tilt, -4deg) + 6deg));
+  }
+  100% {
+    transform: translate3d(-4px, -14px, 0) rotate(calc(var(--symbol-tilt, -4deg) - 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hq-cursor,
+  .hq-cursor-point,
+  .hq-slot,
+  .hq-doc-selection {
+    transition: none !important;
+  }
+  .hq-hero-rise,
+  .hq-feature-marquee-track,
+  .hq-arrive,
+  .hq-pop,
+  .hq-expand,
+  .hq-shimmer {
+    animation: none !important;
+  }
+}
+

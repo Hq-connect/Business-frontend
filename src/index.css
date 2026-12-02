@@ -1,30 +1,33 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/geist";
+@import "./components/demos/demo-engine.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─────────────────────────────────────────
-   HQ CONNECT — DESIGN SYSTEM v3
-   Inspired by Vitraga.com
-   Font:     Plus Jakarta Sans Variable
-   Background: Pure white
-   Accent:   #09090B (near black)
-   Style:    Minimal, spacious, editorial
-───────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────
+   HQ CONNECT — UNIFIED ARCHITECTURAL DESIGN SYSTEM
+   Aligned 1:1 with HQ Connect SaaS App (service-frontend):
+   - Font:   Geist Variable + Tabular Monospace
+   - Canvas: Crisp White (#FFFFFF) & Subtle Zinc (#FAFAFA)
+   - Ink:    #09090B primary, #71717A muted
+   - Accent: HQ Vermilion (#E84C24) — active sidebar marker in product
+   - Radii:  10px–12px rounded frames, 8px controls, full-pill badges
+   ───────────────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-heading: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Radius scale - sharp edges */
-  --radius-sm:  0px;
-  --radius-md:  0px;
-  --radius-lg:  0px;
-  --radius-xl:  0px;
-  --radius-2xl: 0px;
-  --radius:     0px;
+  /* Unified Radius Scale matching service-frontend */
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  10px;
+  --radius-xl:  12px;
+  --radius-2xl: 16px;
+  --radius:     0.625rem;
 
   /* Token aliases */
   --color-background:           var(--background);
@@ -53,57 +56,59 @@
   --color-sidebar-foreground:         var(--sidebar-foreground);
   --color-sidebar:                    var(--sidebar);
 
-  /* HQ brand tokens — v3 (minimal) */
+  /* HQ Brand Tokens */
   --color-hq-black:       #09090B;
   --color-hq-black-soft:  #18181B;
   --color-hq-zinc:        #3F3F46;
   --color-hq-muted:       #71717A;
-  --color-hq-border:      #E5E7EB;
+  --color-hq-border:      #E4E4E7;
   --color-hq-surface:     #FFFFFF;
   --color-hq-white:       #FFFFFF;
+  --color-hq-vermilion:   #E84C24;
 }
 
-/* ── Light mode ───────────────────────── */
+/* ── Light mode (Locked Marketing Theme) ───────────────────────── */
 :root {
   --background:            #FFFFFF;
-  --foreground:            #111827;
+  --foreground:            #09090B;
   --card:                  #FFFFFF;
-  --card-foreground:       #111827;
+  --card-foreground:       #09090B;
   --popover:               #FFFFFF;
-  --popover-foreground:    #111827;
+  --popover-foreground:    #09090B;
 
-  /* Primary = near black */
-  --primary:               #111827;
+  --primary:               #09090B;
   --primary-foreground:    #FFFFFF;
 
-  --secondary:             #F3F4F6;
-  --secondary-foreground:  #111827;
+  --secondary:             #F4F4F5;
+  --secondary-foreground:  #09090B;
 
-  --muted:                 #F3F4F6;
-  --muted-foreground:      #6B7280;
+  --muted:                 #F4F4F5;
+  --muted-foreground:      #71717A;
 
-  --accent:                #F3F4F6;
-  --accent-foreground:     #111827;
+  --accent:                #F4F4F5;
+  --accent-foreground:     #09090B;
+
+  --hq-accent:             #E84C24;
 
   --destructive:           oklch(0.577 0.245 27.325);
 
-  --border:                #E5E7EB;
-  --input:                 #E5E7EB;
-  --ring:                  #111827;
+  --border:                #E4E4E7;
+  --input:                 #E4E4E7;
+  --ring:                  #09090B;
 
-  --radius: 0px;
+  --radius: 0.625rem;
 
-  --sidebar:                      #F3F4F6;
-  --sidebar-foreground:           #111827;
-  --sidebar-primary:              #111827;
+  --sidebar:                      #FAFAFA;
+  --sidebar-foreground:           #09090B;
+  --sidebar-primary:              #09090B;
   --sidebar-primary-foreground:   #FFFFFF;
-  --sidebar-accent:               #E5E7EB;
-  --sidebar-accent-foreground:    #111827;
-  --sidebar-border:               #E5E7EB;
-  --sidebar-ring:                 #111827;
+  --sidebar-accent:               #E4E4E7;
+  --sidebar-accent-foreground:    #09090B;
+  --sidebar-border:               #E4E4E7;
+  --sidebar-ring:                 #09090B;
 }
 
-/* ── Dark mode ────────────────────────── */
+/* ── Dark mode tokens ──────────────────────────────────────────── */
 .dark {
   --background:            #0A0A0A;
   --foreground:            #FAFAFA;
@@ -124,6 +129,8 @@
   --accent:                #1C1C1E;
   --accent-foreground:     #FAFAFA;
 
+  --hq-accent:             #E84C24;
+
   --destructive:           oklch(0.704 0.191 22.216);
 
   --border:                rgba(255,255,255,0.1);
@@ -140,7 +147,7 @@
   --sidebar-ring:          #FAFAFA;
 }
 
-/* ── Base ─────────────────────────────── */
+/* ── Base ──────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -171,33 +178,24 @@
   }
 }
 
-/* ── Utilities ────────────────────────── */
+/* ── Architectural Elevation Shadows ───────────────────────────── */
 @layer utilities {
-  /* Card shadows — subtle, Vitraga-style */
   .shadow-card {
     box-shadow:
-      0 1px 2px rgba(0,0,0,0.04),
-      0 1px 3px rgba(0,0,0,0.03);
+      0 1px 2px rgba(16, 24, 40, 0.04),
+      0 4px 12px rgba(16, 24, 40, 0.04);
   }
   .shadow-card-lg {
     box-shadow:
-      0 4px 6px -1px rgba(0,0,0,0.04),
-      0 10px 20px -5px rgba(0,0,0,0.06);
+      0 24px 64px -18px rgba(16, 24, 40, 0.16),
+      0 8px 24px -6px rgba(16, 24, 40, 0.06);
   }
-
-  /* Strikethrough badge */
+  .shadow-demo-frame {
+    box-shadow:
+      0 20px 52px -16px rgba(16, 24, 40, 0.14),
+      0 4px 16px -2px rgba(16, 24, 40, 0.06);
+  }
   .badge-strikethrough {
-    @apply px-2 py-0.5 bg-gray-100 text-gray-400 text-[11px] font-medium line-through decoration-gray-400;
+    @apply px-2 py-0.5 bg-zinc-100 text-zinc-400 text-[11px] font-medium line-through decoration-zinc-400 rounded-md;
   }
-}
-
-/* ── Marquee ──────────────────────────── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.animate-marquee { animation: marquee 32s linear infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
 }
