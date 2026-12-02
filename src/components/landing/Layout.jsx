@@ -4,15 +4,32 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const rafId = requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        if (window.lenis) {
+          window.lenis.scrollTo(el, { offset: -80 });
+        } else {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+
     if (window.lenis) {
       window.lenis.scrollTo(0, { immediate: true });
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
+
   return null;
 }
 

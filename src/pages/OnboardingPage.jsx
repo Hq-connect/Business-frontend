@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { useNavigate, Link } from "react-router-dom";
-import Logo from "../components/mockup/Logo";
 import Step1OrgDetails from "../components/onboarding/Step1OrgDetails";
 import Step2OwnerCredentials from "../components/onboarding/Step2OwnerCredentials";
 import OnboardingProgress from "../components/onboarding/OnboardingProgress";
@@ -12,8 +10,6 @@ import { ArrowRight, ArrowLeft, CheckCircle2, Globe, Sparkles, ShieldCheck } fro
 import { onboardTenant } from "@/service/service";
 
 export default function OnboardingPage() {
-  const navigate = useNavigate();
-  const onBackToHome = () => navigate("/");
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     name: "",
@@ -185,7 +181,7 @@ export default function OnboardingPage() {
       <main className="relative z-10 flex-1 flex items-center justify-center pt-28 pb-16 px-4 sm:px-6">
         <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column — Value proposition panel */}
+          {/* Left Column: Value proposition panel */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
@@ -208,7 +204,7 @@ export default function OnboardingPage() {
             {/* Feature Checklist */}
             <div className="space-y-3.5 pt-2">
               <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-none bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-md bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
                   <CheckCircle2 size={12} strokeWidth={2.5} />
                 </div>
                 <div>
@@ -218,7 +214,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-none bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-md bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
                   <CheckCircle2 size={12} strokeWidth={2.5} />
                 </div>
                 <div>
@@ -228,7 +224,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-none bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-md bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
                   <ShieldCheck size={12} strokeWidth={2.5} />
                 </div>
                 <div>
@@ -239,9 +235,9 @@ export default function OnboardingPage() {
             </div>
 
             {/* Live Subdomain Preview Card */}
-            <div className="p-4 rounded-none border border-zinc-200 bg-white/90 shadow-sm space-y-1.5 mt-2">
+            <div className="p-4 rounded-xl border border-zinc-200 bg-white/90 shadow-sm space-y-1.5 mt-2">
               <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Live URL Preview</span>
-              <div className="flex items-center gap-2 font-mono text-xs text-zinc-800 bg-zinc-50 p-2.5 rounded-none border border-zinc-200 truncate">
+              <div className="flex items-center gap-2 font-mono text-xs text-zinc-800 bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 truncate">
                 <Globe size={14} className="text-zinc-500 flex-shrink-0" />
                 <span className="truncate">
                   https://<strong className="text-zinc-900 font-bold">{formData.slug || "your-slug"}</strong>.hqconnect.xyz
@@ -250,18 +246,18 @@ export default function OnboardingPage() {
             </div>
           </motion.div>
 
-          {/* Right Column — 2-Part Onboarding Form Card */}
+          {/* Right Column: 2-Part Onboarding Form Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <Card className="border-zinc-200 shadow-xl bg-white rounded-none overflow-hidden">
+            <Card className="border-zinc-200 shadow-xl bg-white rounded-2xl overflow-hidden">
               <CardHeader className="border-b border-zinc-100 bg-zinc-50/50 pb-4">
                 <CardTitle className="text-xl font-bold text-zinc-900">Create Tenant Workspace</CardTitle>
                 <CardDescription className="text-xs text-zinc-500">
-                  Step {currentStep} of 2 — {currentStep === 1 ? "Organization & Preferences" : "Owner & Account Credentials"}
+                  Step {currentStep} of 2 · {currentStep === 1 ? "Organization & Preferences" : "Owner & Account Credentials"}
                 </CardDescription>
               </CardHeader>
 
@@ -334,7 +330,7 @@ export default function OnboardingPage() {
                     <Button
                       type="button"
                       onClick={handleNext}
-                      className="w-full sm:w-auto h-11 px-7 bg-black text-white hover:bg-neutral-800 font-semibold text-sm rounded-none transition-all cursor-pointer"
+                      className="w-full sm:w-auto h-11 px-7 bg-[#09090B] text-white hover:bg-zinc-800 font-semibold text-sm rounded-lg transition-all cursor-pointer"
                     >
                       Next Step
                       <ArrowRight size={14} className="ml-1.5" strokeWidth={2.5} />
@@ -343,7 +339,7 @@ export default function OnboardingPage() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto h-11 px-7 bg-black text-white hover:bg-neutral-800 font-semibold text-sm rounded-none transition-all shadow-md cursor-pointer"
+                      className="w-full sm:w-auto h-11 px-7 bg-[#09090B] text-white hover:bg-zinc-800 font-semibold text-sm rounded-lg transition-all shadow-md cursor-pointer"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center gap-2">
@@ -365,11 +361,6 @@ export default function OnboardingPage() {
 
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-zinc-200/60 py-4 px-6 text-center text-xs text-zinc-400">
-        &copy; {new Date().getFullYear()} HQ Connect Platform Inc. All rights reserved.
-      </footer>
     </div>
   );
 }

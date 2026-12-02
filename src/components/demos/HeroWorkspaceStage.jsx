@@ -733,15 +733,15 @@ export default function HeroWorkspaceStage() {
             </div>
 
             {/* Active Module Canvas: smooth crossfade, auto-advances when each demo finishes */}
-            <div className="relative flex-1 min-h-0 overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
+            <div className="relative flex-1 min-h-0 overflow-hidden bg-white">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={activeTab}
-                  initial={{ opacity: 0, y: 8, filter: "blur(3px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -6, filter: "blur(3px)" }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 bg-white"
                 >
                   <ActiveDemo active onCycleComplete={advance} />
                 </motion.div>

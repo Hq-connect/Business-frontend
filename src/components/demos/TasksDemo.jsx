@@ -105,17 +105,17 @@ function DraggableBugCard({ isGhost = false, hover = false, withTarget = false }
     >
       <div className="flex items-center justify-between gap-1">
         <div className="flex flex-wrap items-center gap-1">
-          <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+          <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
             HQ-14
           </span>
-          <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-orange-50 text-[#E84C24] border border-orange-200/70">
+          <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-red-50 text-[#DC2626] border border-red-200/70 whitespace-nowrap shrink-0">
             Frontend
           </span>
-          <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+          <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70 whitespace-nowrap shrink-0">
             Backend
           </span>
         </div>
-        <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-zinc-100 text-zinc-600">
+        <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-zinc-100 text-zinc-600 whitespace-nowrap shrink-0">
           <ArrowDown size={9} />
           Low
         </span>
@@ -129,11 +129,11 @@ function DraggableBugCard({ isGhost = false, hover = false, withTarget = false }
       </p>
 
       <div className="mt-2.5 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#E84C24]">
+        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#DC2626] whitespace-nowrap">
           <AlertCircle size={10.5} />
           Due Today · Nov 24
         </span>
-        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[8.5px] font-semibold text-white">
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[8.5px] font-semibold text-white shrink-0">
           AK
         </span>
       </div>
@@ -141,13 +141,18 @@ function DraggableBugCard({ isGhost = false, hover = false, withTarget = false }
   );
 }
 
-export default function TasksDemo({ active = true, compact = false }) {
+export default function TasksDemo({
+  active = true,
+  compact = false,
+  onCycleComplete,
+}) {
   const { containerRef, cursor, state, resetting, paused } = useDemoTimeline({
     steps: STEPS,
     initialState: INITIAL_STATE,
     reducedMotionState: REDUCED_STATE,
     loopMs: 9400,
     active,
+    onCycleComplete,
   });
 
   const inProgressCount = state.dragPhase === "in_progress" ? 1 : 0;
@@ -241,18 +246,18 @@ export default function TasksDemo({ active = true, compact = false }) {
               <Search size={11.5} />
               <span>Filter issues...</span>
             </div>
-            <span className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600">
+            <span className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600 whitespace-nowrap shrink-0">
               Only My Issues
             </span>
-            <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600 whitespace-nowrap shrink-0">
               Assignee: All
               <ChevronDown size={11} />
             </span>
-            <span className="hidden lg:inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600">
+            <span className="hidden lg:inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600 whitespace-nowrap shrink-0">
               Priority
               <ChevronDown size={11} />
             </span>
-            <span className="hidden xl:inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600">
+            <span className="hidden xl:inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-600 whitespace-nowrap shrink-0">
               <SlidersHorizontal size={10.5} />
               Default (Manual)
               <ChevronDown size={11} />
@@ -274,7 +279,7 @@ export default function TasksDemo({ active = true, compact = false }) {
         </div>
       )}
 
-      {/* 4-Column Kanban Board (To Do, In Progress, Review, Done — Exact Screenshot 4!) */}
+      {/* 4-Column Kanban Board (To Do, In Progress, Review, Done) */}
       <div
         className={`grid flex-1 gap-3 overflow-hidden bg-zinc-50/40 p-3.5 ${
           compact ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-4"
@@ -287,7 +292,7 @@ export default function TasksDemo({ active = true, compact = false }) {
               <div className="mb-2.5 flex items-center justify-between px-1">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-zinc-400" />
-                  <span className="text-[12px] font-semibold text-zinc-900">
+                  <span className="text-[12px] font-semibold text-zinc-900 whitespace-nowrap">
                     To Do
                   </span>
                   <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 font-mono text-[10px] font-medium text-zinc-600">
@@ -303,10 +308,10 @@ export default function TasksDemo({ active = true, compact = false }) {
               {state.todoCreated ? (
                 <div className="hq-arrive rounded-xl border border-zinc-200/90 bg-white p-3 text-left shadow-2xs">
                   <div className="flex items-center justify-between">
-                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
                       HQ-15
                     </span>
-                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70 whitespace-nowrap shrink-0">
                       <Minus size={9} />
                       Med
                     </span>
@@ -329,7 +334,7 @@ export default function TasksDemo({ active = true, compact = false }) {
                   <button
                     type="button"
                     data-demo-target="kanban-create-todo"
-                    className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-800 hover:text-[#E84C24]"
+                    className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-800 hover:text-[#DC2626]"
                   >
                     <Plus size={11} />
                     Create issue
@@ -351,7 +356,7 @@ export default function TasksDemo({ active = true, compact = false }) {
             <div className="mb-2.5 flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-amber-500" />
-                <span className="text-[12px] font-semibold text-zinc-900">
+                <span className="text-[12px] font-semibold text-zinc-900 whitespace-nowrap">
                   In Progress
                 </span>
                 <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 font-mono text-[10px] font-medium text-zinc-600">
@@ -372,10 +377,10 @@ export default function TasksDemo({ active = true, compact = false }) {
               (compact && state.todoCreated ? (
                 <div className="hq-arrive rounded-xl border border-zinc-200/90 bg-white p-3 text-left shadow-2xs">
                   <div className="flex items-center justify-between">
-                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
                       HQ-15
                     </span>
-                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70 whitespace-nowrap shrink-0">
                       <Minus size={9} />
                       Med
                     </span>
@@ -403,15 +408,15 @@ export default function TasksDemo({ active = true, compact = false }) {
           data-demo-target="kanban-review-col"
           className={`flex flex-col justify-between rounded-xl border p-2.5 transition-colors ${
             state.dragPhase === "lifted"
-              ? "border-[#E84C24]/45 bg-orange-50/35"
+              ? "border-[#DC2626]/45 bg-red-50/35"
               : "border-zinc-200/80 bg-zinc-100/55"
           }`}
         >
           <div>
             <div className="mb-2.5 flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#E84C24]" />
-                <span className="text-[12px] font-semibold text-zinc-900">
+                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                <span className="text-[12px] font-semibold text-zinc-900 whitespace-nowrap">
                   Review
                 </span>
                 <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 font-mono text-[10px] font-medium text-zinc-600">
@@ -429,14 +434,14 @@ export default function TasksDemo({ active = true, compact = false }) {
               <div className="rounded-xl border border-zinc-200/90 bg-white p-3 text-left shadow-2xs">
                 <div className="flex items-center justify-between gap-1">
                   <div className="flex items-center gap-1">
-                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
                       HQ-9
                     </span>
-                    <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-orange-50 text-[#E84C24] border border-orange-200/70">
+                    <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-red-50 text-[#DC2626] border border-red-200/70 whitespace-nowrap shrink-0">
                       Frontend
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+                  <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70 whitespace-nowrap shrink-0">
                     <Minus size={9} />
                     Med
                   </span>
@@ -478,7 +483,7 @@ export default function TasksDemo({ active = true, compact = false }) {
               <div className="mb-2.5 flex items-center justify-between px-1">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  <span className="text-[12px] font-semibold text-zinc-900">
+                  <span className="text-[12px] font-semibold text-zinc-900 whitespace-nowrap">
                     Done
                   </span>
                   <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 font-mono text-[10px] font-medium text-zinc-600">
@@ -495,14 +500,14 @@ export default function TasksDemo({ active = true, compact = false }) {
                 <div className="rounded-xl border border-zinc-200/90 bg-white p-3 text-left shadow-2xs">
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex items-center gap-1">
-                      <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+                      <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
                         HQ-4
                       </span>
-                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70 whitespace-nowrap shrink-0">
                         Backend
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-red-50 text-red-600 border border-red-200/60">
+                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-red-50 text-red-600 border border-red-200/60 whitespace-nowrap shrink-0">
                       <ArrowUp size={9} />
                       High
                     </span>
@@ -526,14 +531,14 @@ export default function TasksDemo({ active = true, compact = false }) {
                 <div className="rounded-xl border border-zinc-200/90 bg-white p-3 text-left shadow-2xs">
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex items-center gap-1">
-                      <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500">
+                      <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
                         HQ-7
                       </span>
-                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-purple-50 text-purple-700 border border-purple-200/70">
+                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-medium bg-purple-50 text-purple-700 border border-purple-200/70 whitespace-nowrap shrink-0">
                         Core
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-red-50 text-red-600 border border-red-200/60">
+                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-semibold bg-red-50 text-red-600 border border-red-200/60 whitespace-nowrap shrink-0">
                       Urgent
                     </span>
                   </div>
@@ -562,7 +567,7 @@ export default function TasksDemo({ active = true, compact = false }) {
 
       <AnimatedCursor
         name="Alex"
-        color="#E84C24"
+        color="#DC2626"
         cursor={cursor}
         carryNode={
           state.dragPhase === "lifted" ? <DraggableBugCard isGhost /> : null

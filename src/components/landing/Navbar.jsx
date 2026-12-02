@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import Logo from "../mockup/Logo";
 import { ArrowRight, Menu, X } from "lucide-react";
 import SERVICES from "../../data/services";
@@ -39,6 +39,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const navRef = useRef(null);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest > 32;
+    setScrolled((prev) => (prev === next ? prev : next));
+  });
 
   useEffect(() => {
     const handlePopState = () => {
@@ -48,22 +54,6 @@ export default function Navbar() {
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 32);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -141,21 +131,21 @@ export default function Navbar() {
               <PlusIcon isOpen={activeDropdown === "Solutions"} />
             </button>
 
-            <a
-              href="/#workspace"
+            <Link
+              to="/#workspace"
               onClick={closeDropdown}
               className="px-3 py-1.5 text-[14px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/70 transition-colors duration-150 rounded-lg"
             >
               Live Demo
-            </a>
+            </Link>
 
-            <a
-              href="/#features"
+            <Link
+              to="/#features"
               onClick={closeDropdown}
               className="px-3 py-1.5 text-[14px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/70 transition-colors duration-150 rounded-lg"
             >
               Modules
-            </a>
+            </Link>
           </div>
 
           {/* Right Primary CTA */}
@@ -221,12 +211,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#E84C24] transition-colors duration-150">
+                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           Unified Collaboration
                         </h4>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#E84C24] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -240,12 +230,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#E84C24] transition-colors duration-150">
+                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           Operations &amp; Execution
                         </h4>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#E84C24] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -259,12 +249,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#E84C24] transition-colors duration-150">
+                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           AI Intelligence &amp; Control
                         </h4>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#E84C24] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -298,7 +288,7 @@ export default function Navbar() {
                           onClick={closeDropdown}
                           className="group flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-100/80 transition-colors duration-150"
                         >
-                          <div className="w-8 h-8 rounded-lg bg-zinc-100 group-hover:bg-orange-50 flex items-center justify-center shrink-0 transition-colors duration-150 text-zinc-700 group-hover:text-[#E84C24]">
+                          <div className="w-8 h-8 rounded-lg bg-zinc-100 group-hover:bg-red-50 flex items-center justify-center shrink-0 transition-colors duration-150 text-zinc-700 group-hover:text-[#DC2626]">
                             <Icon size={15} strokeWidth={1.85} />
                           </div>
                           <div className="min-w-0">
@@ -313,14 +303,14 @@ export default function Navbar() {
                 </div>
 
                 <div className="pt-5 border-t border-zinc-200/80 mt-5">
-                  <a
-                    href="/#features"
+                  <Link
+                    to="/#features"
                     onClick={closeDropdown}
                     className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-zinc-100 hover:bg-zinc-200/80 text-xs font-semibold text-zinc-900 transition-colors duration-150"
                   >
                     <span>Explore all modules on page</span>
                     <ArrowRight size={13} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -349,7 +339,7 @@ export default function Navbar() {
                 onClick={closeDropdown}
                 className="group rounded-xl border border-zinc-200/90 bg-zinc-50/50 p-5 hover:bg-white hover:border-zinc-300 hover:shadow-card transition-all duration-150 block"
               >
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-orange-50 text-[#E84C24] border border-orange-200/70 mb-3">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-red-50 text-[#DC2626] border border-red-200/70 mb-3">
                   For Startups
                 </span>
                 <h4 className="text-[15px] font-semibold text-zinc-900">
@@ -360,7 +350,7 @@ export default function Navbar() {
                 </p>
                 <div className="mt-4 pt-3 border-t border-zinc-200/80 flex items-center justify-between text-xs font-medium text-zinc-900">
                   <span>Launch startup workspace</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#E84C24]" />
+                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#DC2626]" />
                 </div>
               </Link>
 
@@ -380,7 +370,7 @@ export default function Navbar() {
                 </p>
                 <div className="mt-4 pt-3 border-t border-zinc-200/80 flex items-center justify-between text-xs font-medium text-zinc-900">
                   <span>See execution boards</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#E84C24]" />
+                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#DC2626]" />
                 </div>
               </Link>
 
@@ -400,7 +390,7 @@ export default function Navbar() {
                 </p>
                 <div className="mt-4 pt-3 border-t border-zinc-200/80 flex items-center justify-between text-xs font-medium text-zinc-900">
                   <span>Explore video rooms</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#E84C24]" />
+                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-[#DC2626]" />
                 </div>
               </Link>
             </div>
@@ -443,7 +433,7 @@ export default function Navbar() {
                           onClick={() => setMobileOpen(false)}
                           className="flex items-center gap-2.5 py-1.5 px-2 rounded-lg text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                         >
-                          <Icon size={15} className="text-[#E84C24]" />
+                          <Icon size={15} className="text-[#DC2626]" />
                           <span>{s.title}</span>
                         </Link>
                       );
@@ -492,21 +482,21 @@ export default function Navbar() {
                 )}
               </div>
 
-              <a
-                href="/#workspace"
+              <Link
+                to="/#workspace"
                 onClick={() => setMobileOpen(false)}
                 className="py-2 text-[15px] font-semibold text-zinc-900"
               >
                 Live Demo
-              </a>
+              </Link>
 
-              <a
-                href="/#features"
+              <Link
+                to="/#features"
                 onClick={() => setMobileOpen(false)}
                 className="py-2 text-[15px] font-semibold text-zinc-900"
               >
                 Modules
-              </a>
+              </Link>
 
               <div className="pt-3 border-t border-zinc-200">
                 <Link

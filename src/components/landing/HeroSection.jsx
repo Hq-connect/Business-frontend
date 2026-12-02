@@ -23,7 +23,7 @@ export default function HeroSection() {
         {/* 1. Eyebrow */}
         <motion.div {...fadeUp(0)}>
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/90 text-zinc-700 border border-zinc-200/90 shadow-2xs backdrop-blur-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E84C24]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
             Unified workspace for modern product teams
           </span>
         </motion.div>
@@ -57,17 +57,17 @@ export default function HeroSection() {
           >
             Start free workspace
           </Link>
-          <a
-            href="#features"
+          <Link
+            to="/#features"
             className="group inline-flex items-center justify-center whitespace-nowrap gap-2 px-5 py-3 text-sm font-medium text-zinc-700 bg-white/90 hover:bg-zinc-50 hover:text-zinc-950 border border-zinc-200/90 active:scale-[0.98] transition-all duration-150 rounded-lg backdrop-blur-xs"
           >
             <span>Explore all modules</span>
             <ArrowRight
               size={15}
               strokeWidth={2}
-              className="text-zinc-400 group-hover:text-[#E84C24] group-hover:translate-x-0.5 transition-all duration-150"
+              className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
             />
-          </a>
+          </Link>
         </motion.div>
 
         {/* Full-Width Interactive HQ Connect Workspace Stage */}

@@ -139,7 +139,11 @@ export default function AiDemo({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between overflow-hidden px-4 py-3.5">
+      <div
+        className={`flex flex-1 flex-col justify-between overflow-hidden px-4 py-3.5 ${
+          compact ? "" : "mx-auto w-full max-w-2xl py-6"
+        }`}
+      >
         {state.phase === "empty" || state.phase === "typing" ? (
           <div className="my-auto flex flex-col items-center text-center">
             <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200/80 bg-zinc-50/70 shadow-2xs">

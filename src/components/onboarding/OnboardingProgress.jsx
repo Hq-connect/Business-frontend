@@ -17,7 +17,7 @@ export default function OnboardingProgress({ currentStep, onStepClick }) {
             <button
               type="button"
               onClick={() => onStepClick(step.number)}
-              className={`w-8 h-8 rounded-none flex items-center justify-center text-xs font-bold transition-all focus:outline-none cursor-pointer ${
+              className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold transition-all focus:outline-none cursor-pointer ${
                 isCompleted
                   ? "bg-zinc-900 text-white"
                   : isActive

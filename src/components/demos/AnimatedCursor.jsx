@@ -6,7 +6,7 @@
  */
 export default function AnimatedCursor({
   name = "Alex",
-  color = "#E84C24",
+  color = "#DC2626",
   cursor,
   carryNode = null,
 }) {

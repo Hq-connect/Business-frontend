@@ -55,7 +55,7 @@ export default function Step2OwnerCredentials({
             <Input
               id="ownerEmail"
               type="email"
-              placeholder="alex@acme.com"
+              placeholder="alex@northstar.io"
               value={formData.ownerEmail}
               onChange={(e) => onChange("ownerEmail", e.target.value)}
               className={`pl-9 ${errors.ownerEmail ? "border-red-500 focus-visible:ring-red-500" : ""}`}

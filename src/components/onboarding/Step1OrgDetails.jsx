@@ -34,7 +34,7 @@ export default function Step1OrgDetails({
             <Label htmlFor="name">Organization Name *</Label>
             <Input
               id="name"
-              placeholder="Acme Corp"
+              placeholder="Northstar Labs"
               value={formData.name}
               onChange={onNameChange}
               className={errors.name ? "border-red-500 focus-visible:ring-red-500" : ""}
@@ -53,7 +53,7 @@ export default function Step1OrgDetails({
             <div className="relative">
               <Input
                 id="slug"
-                placeholder="acme-corp"
+                placeholder="northstar"
                 value={formData.slug}
                 onChange={onSlugChange}
                 className={`pr-28 ${errors.slug ? "border-red-500 focus-visible:ring-red-500" : ""}`}

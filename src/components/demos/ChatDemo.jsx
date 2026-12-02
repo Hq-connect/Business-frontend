@@ -371,7 +371,7 @@ export default function ChatDemo({
             </div>
           )}
 
-          {/* Newly Created ChatTaskCard — ONLY appears AFTER the /task command is typed & submitted! */}
+          {/* Newly Created ChatTaskCard: appears after the /task command is typed & submitted */}
           {state.taskVisible && (
             <div className="hq-arrive mt-auto pt-2">
               {!compact && (

@@ -27,7 +27,7 @@ export default function LandingPage() {
       {/* ── Section 4: Interactive Cross-Module Workflow Spotlight ── */}
       <WorkflowSpotlight />
 
-      {/* ── Remaining sections (to be refreshed in Step 5) ── */}
+      {/* ── Section 5 & 6: Capability Grid & Conversion Stage ── */}
       <FeatureGrid />
       <CTASection />
     </div>

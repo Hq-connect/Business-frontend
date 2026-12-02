@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   HQ CONNECT — LIVE CURSOR & DEMO CHOREOGRAPHY ENGINE
+   HQ CONNECT: LIVE CURSOR & DEMO CHOREOGRAPHY ENGINE
    Reverse-engineered split-axis cubic-bezier cursor arcs, tactile ripples,
    Kanban drag-lift physics, multiplayer carets, and edge-masked marquee.
    ───────────────────────────────────────────────────────────────────────── */
@@ -30,7 +30,7 @@
   left: 0;
   z-index: 50;
   pointer-events: none;
-  color: var(--cursor-color, #e84c24);
+  color: var(--cursor-color, #dc2626);
   opacity: 0;
   transform: translate3d(var(--cx, 0px), 0, 0);
   transition:
@@ -98,7 +98,7 @@
 }
 
 .hq-cursor-label {
-  background: var(--cursor-color, #e84c24);
+  background: var(--cursor-color, #dc2626);
   color: #ffffff;
   white-space: nowrap;
   border-radius: 5px;

@@ -7,12 +7,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ─────────────────────────────────────────────────────────────────────────
-   HQ CONNECT — UNIFIED ARCHITECTURAL DESIGN SYSTEM
+   HQ CONNECT: UNIFIED ARCHITECTURAL DESIGN SYSTEM
    Aligned 1:1 with HQ Connect SaaS App (service-frontend):
    - Font:   Geist Variable + Tabular Monospace
    - Canvas: Crisp White (#FFFFFF) & Subtle Zinc (#FAFAFA)
    - Ink:    #09090B primary, #71717A muted
-   - Accent: HQ Vermilion (#E84C24) — active sidebar marker in product
+   - Accent: HQ Red (#DC2626), active sidebar marker in product
    - Radii:  10px–12px rounded frames, 8px controls, full-pill badges
    ───────────────────────────────────────────────────────────────────────── */
 
@@ -64,7 +64,7 @@
   --color-hq-border:      #E4E4E7;
   --color-hq-surface:     #FFFFFF;
   --color-hq-white:       #FFFFFF;
-  --color-hq-vermilion:   #E84C24;
+  --color-hq-vermilion:   #DC2626;
 }
 
 /* ── Light mode (Locked Marketing Theme) ───────────────────────── */
@@ -88,7 +88,7 @@
   --accent:                #F4F4F5;
   --accent-foreground:     #09090B;
 
-  --hq-accent:             #E84C24;
+  --hq-accent:             #DC2626;
 
   --destructive:           oklch(0.577 0.245 27.325);
 
@@ -129,7 +129,7 @@
   --accent:                #1C1C1E;
   --accent-foreground:     #FAFAFA;
 
-  --hq-accent:             #E84C24;
+  --hq-accent:             #DC2626;
 
   --destructive:           oklch(0.704 0.191 22.216);
 

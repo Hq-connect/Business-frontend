@@ -71,7 +71,7 @@ export function useDemoTimeline({
       ([entry]) => {
         setInView(entry.isIntersecting);
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: "120px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

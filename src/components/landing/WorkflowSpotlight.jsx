@@ -1238,8 +1238,9 @@ export default function WorkflowSpotlight() {
 
   return (
     <section
+      id="spotlight"
       ref={sectionRef}
-      className="relative border-y border-zinc-200/80 bg-[#FAFAFA] py-24 sm:py-32 overflow-hidden"
+      className="relative border-y border-zinc-200/80 bg-[#FAFAFA] py-24 sm:py-32 overflow-hidden scroll-mt-20"
     >
       <style>{`
         @keyframes hqSpotlightProgress {
