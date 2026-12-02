@@ -1227,11 +1227,11 @@ export default function WorkflowSpotlight() {
 
   useEffect(() => {
     if (reduce || paused || !inView) return undefined;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % SPOTLIGHT_CHAPTERS.length);
     }, CHAPTER_DURATION_MS);
-    return () => clearInterval(timer);
-  }, [reduce, paused, inView]);
+    return () => clearTimeout(timer);
+  }, [activeIndex, reduce, paused, inView]);
 
   const current = SPOTLIGHT_CHAPTERS[activeIndex] || SPOTLIGHT_CHAPTERS[0];
   const ActiveStage = current.StageComponent;
@@ -1241,6 +1241,12 @@ export default function WorkflowSpotlight() {
       ref={sectionRef}
       className="relative border-y border-zinc-200/80 bg-[#FAFAFA] py-24 sm:py-32 overflow-hidden"
     >
+      <style>{`
+        @keyframes hqSpotlightProgress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+      `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -1266,7 +1272,7 @@ export default function WorkflowSpotlight() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
         >
           {/* Left 5 Cols: Chapter Selector */}
           <div className="lg:col-span-5 flex flex-col gap-2.5">
@@ -1286,23 +1292,32 @@ export default function WorkflowSpotlight() {
                       setActiveIndex(idx);
                     }
                   }}
-                  className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer focus:outline-none ${
+                  className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-[background-color,border-color,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none ${
                     isActive
                       ? "border-zinc-200/95 bg-white shadow-card"
                       : "border-transparent bg-transparent hover:bg-white/70 hover:border-zinc-200/60"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="archSpotlightBar"
-                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute left-0 top-4 bottom-4 w-[3px] rounded-r-full bg-[#DC2626]"
+                  <span
+                    className={`absolute left-0 top-4 bottom-4 w-[3px] rounded-r-full bg-[#DC2626] origin-center transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0"
+                    }`}
+                  />
+
+                  {!reduce && isActive && (
+                    <span
+                      key={`sp-prog-${activeIndex}`}
+                      className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] origin-left bg-[#DC2626]/25"
+                      style={{
+                        animation: `hqSpotlightProgress ${CHAPTER_DURATION_MS}ms linear forwards`,
+                        animationPlayState: paused || !inView ? "paused" : "running",
+                      }}
                     />
                   )}
 
                   <div className="flex items-start gap-3.5 pl-1">
                     <span
-                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
                         isActive
                           ? "border-zinc-900 bg-[#0A0A0A] text-white"
                           : "border-zinc-200 bg-white text-zinc-500 group-hover:text-zinc-900"
@@ -1313,7 +1328,7 @@ export default function WorkflowSpotlight() {
 
                     <div className="min-w-0 flex-1">
                       <span
-                        className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                        className={`font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300 ${
                           isActive ? "text-[#DC2626]" : "text-zinc-400"
                         }`}
                       >
@@ -1321,7 +1336,7 @@ export default function WorkflowSpotlight() {
                       </span>
 
                       <h3
-                        className={`mt-1 text-[15.5px] font-bold tracking-tight transition-colors ${
+                        className={`mt-1 text-[15.5px] font-bold tracking-tight transition-colors duration-300 ${
                           isActive
                             ? "text-zinc-950"
                             : "text-zinc-700 group-hover:text-zinc-950"
@@ -1330,14 +1345,16 @@ export default function WorkflowSpotlight() {
                         {ch.title}
                       </h3>
 
-                      {isActive && (
-                        <motion.div
-                          initial={reduce ? false : { opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="mt-2 text-[13.5px] text-zinc-500 leading-relaxed">
+                      <div
+                        aria-hidden={!isActive}
+                        className={`grid transition-[grid-template-rows,opacity,margin] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? "grid-rows-[1fr] opacity-100 mt-2"
+                            : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
+                        }`}
+                      >
+                        <div className="min-h-0 overflow-hidden">
+                          <p className="text-[13.5px] text-zinc-500 leading-relaxed">
                             {ch.summary}
                           </p>
 
@@ -1360,6 +1377,7 @@ export default function WorkflowSpotlight() {
                           <div className="mt-3.5 pt-3 border-t border-zinc-100">
                             <Link
                               to={`/services/${ch.serviceSlug}`}
+                              tabIndex={isActive ? 0 : -1}
                               onClick={(e) => e.stopPropagation()}
                               className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-zinc-900 hover:text-[#DC2626] transition-colors"
                             >
@@ -1367,8 +1385,8 @@ export default function WorkflowSpotlight() {
                               <ArrowRight size={13} />
                             </Link>
                           </div>
-                        </motion.div>
-                      )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1396,20 +1414,14 @@ export default function WorkflowSpotlight() {
             </div>
 
             <div className="relative h-[470px] sm:h-[540px] overflow-hidden bg-white">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={current.id}
-                  initial={
-                    reduce ? false : { opacity: 0, y: 8, filter: "blur(3px)" }
-                  }
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={
-                    reduce
-                      ? undefined
-                      : { opacity: 0, y: -6, filter: "blur(3px)" }
-                  }
-                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0"
+                  initial={reduce ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 bg-white"
                 >
                   <ActiveStage active={!reduce && inView} />
                 </motion.div>
