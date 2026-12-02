@@ -538,7 +538,7 @@ export default function TasksDemo({ active = true, compact = false }) {
                     </span>
                   </div>
                   <p className="mt-1.5 text-[12px] font-semibold text-zinc-900">
-                    R2 Cloud Drive multipart uploads
+                    Cloud Drive large file uploads
                   </p>
                   <div className="mt-2 flex items-center justify-between text-[10px] text-zinc-400">
                     <span className="inline-flex items-center gap-1">

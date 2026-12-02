@@ -12,7 +12,7 @@ import AnimatedCursor from "./AnimatedCursor";
 import { useDemoTimeline } from "./useDemoTimeline";
 import { useSmoothTypewriter } from "./useSmoothTypewriter";
 
-const PROMPT_TEXT = "Summarize V2 Architecture RFC and list action items";
+const PROMPT_TEXT = "Summarize Q4 Product Strategy and list action items";
 
 const INITIAL_STATE = {
   typing: false,
@@ -99,7 +99,7 @@ const STEPS = [
 
 const RECENT_DOCS = [
   {
-    title: "V2 Architecture RFC: Hybrid RAG",
+    title: "Product Launch Spec: Q4 Release",
     type: "Doc",
     time: "Updated 2h ago",
     icon: "doc",
@@ -223,8 +223,8 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
             <div className="flex items-center gap-2 min-w-0">
               <Sparkles size={13} className="shrink-0 text-[#DC2626]" />
               <span className="truncate text-zinc-800">
-                <strong className="font-semibold text-zinc-950">RFC Summary:</strong>{" "}
-                Tenant ACL pre-filtering via gRPC AuthService cuts query latency by 38%.
+                <strong className="font-semibold text-zinc-950">Doc Summary:</strong>{" "}
+                Q4 rollout is on schedule with 2 final design sign-offs pending today.
               </span>
             </div>
             <span className="shrink-0 rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-700 border border-zinc-200">

@@ -12,7 +12,7 @@ import { useDemoTimeline } from "./useDemoTimeline";
 import { useSmoothTypewriter } from "./useSmoothTypewriter";
 
 const PROMPT_QUERY =
-  "Summarize our V2 Architecture RFC and list open launch tasks";
+  "Summarize our Q4 Product Strategy doc and list open launch tasks";
 
 const INITIAL_STATE = {
   phase: "empty", // 'empty' | 'typing' | 'thinking' | 'answered'
@@ -131,7 +131,7 @@ export default function AiDemo({
             New chat
           </span>
           <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.2 font-mono text-[9.5px] text-zinc-500">
-            Hybrid RAG
+            Workspace AI
           </span>
         </div>
         <span className="flex h-6 w-6 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100">
@@ -185,7 +185,7 @@ export default function AiDemo({
             </div>
             <div className="flex items-center gap-2 text-[11.5px] text-zinc-500">
               <Sparkles size={13} className="text-[#DC2626] animate-spin" />
-              <span>Reading V2 Architecture RFC &amp; #HQ sprint board...</span>
+              <span>Reading Q4 Product Strategy &amp; #HQ sprint board...</span>
             </div>
             <div className="h-14 w-full rounded-xl hq-shimmer" />
           </div>
@@ -203,16 +203,13 @@ export default function AiDemo({
                 </span>
                 <span className="inline-flex items-center gap-1 rounded bg-white px-1.5 py-0.5 font-mono text-[9.5px] text-zinc-500 border border-zinc-200">
                   <FileText size={9.5} />
-                  RFC-02 · Cited
+                  Q4-Plan · Cited
                 </span>
               </div>
 
               <p className="mt-1.5 text-[11.5px] text-zinc-700 leading-relaxed">
-                Vector queries enforce{" "}
-                <code className="rounded bg-white px-1 py-0.2 font-mono text-[10px] border border-zinc-200">
-                  x-tenant-id
-                </code>{" "}
-                via gRPC AuthService before retrieval. Two launch items remain:
+                Workspace docs and sprint boards are automatically indexed by
+                team space. Two launch items remain:
               </p>
 
               <div className="mt-2 space-y-1 text-[11px] text-zinc-800">
@@ -223,7 +220,7 @@ export default function AiDemo({
                       state.tasksSynced ? "text-emerald-600" : "text-zinc-400"
                     }
                   />
-                  <span>Invalidate ACL Redis cache on role update</span>
+                  <span>Finalize Q4 launch checklist in Docs</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2

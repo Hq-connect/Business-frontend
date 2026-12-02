@@ -401,7 +401,7 @@ export default function CalendarDemo({
                       </span>
                     </div>
                     <p className="mt-0.5 text-[10px] text-zinc-500">
-                      LiveKit Room · HQ-302
+                      Video Room · HQ-302
                     </p>
                   </div>
                 ) : (

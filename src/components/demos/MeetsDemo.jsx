@@ -164,7 +164,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
               </div>
               <div className="space-y-1 rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 font-mono text-[10px]">
                 <div className="text-zinc-500">const rotateToken = async () =&gt; &#123;</div>
-                <div className="text-emerald-700 font-medium pl-2">+ await redis.del(prevKey);</div>
+                <div className="text-emerald-700 font-medium pl-2">+ await session.revokePrevious();</div>
                 <div className="text-sky-700 font-medium pl-2">+ return signJwt(nextKid);</div>
                 <div className="text-zinc-500">&#125;;</div>
               </div>

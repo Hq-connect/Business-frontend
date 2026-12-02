@@ -16,7 +16,7 @@ import AnimatedCursor from "./AnimatedCursor";
 import { useDemoTimeline } from "./useDemoTimeline";
 import { useSmoothTypewriter } from "./useSmoothTypewriter";
 
-const COLLAB_TEXT = "resolves permitted aclPrincipalIds";
+const COLLAB_TEXT = "confirms workspace member permissions";
 
 const INITIAL_STATE = {
   collabTyping: false,
@@ -47,12 +47,12 @@ const STEPS = [
   },
   {
     at: 950,
-    cursor: { target: "doc-qdrant-span", anchorX: 0.15, anchorY: 0.5 },
+    cursor: { target: "doc-highlight-span", anchorX: 0.15, anchorY: 0.5 },
   },
   {
     at: 1750,
     cursor: {
-      target: "doc-qdrant-span",
+      target: "doc-highlight-span",
       anchorX: 0.9,
       anchorY: 0.5,
       drag: true,
@@ -62,7 +62,7 @@ const STEPS = [
   {
     at: 2650,
     cursor: {
-      target: "doc-qdrant-span",
+      target: "doc-highlight-span",
       anchorX: 0.85,
       anchorY: 0.5,
       drag: false,
@@ -143,7 +143,7 @@ export default function DocsDemo({
           <ChevronLeft size={14} className="shrink-0 text-zinc-400" />
           <FileText size={14} className="shrink-0 text-zinc-500" />
           <span className="truncate text-[12px] font-semibold text-zinc-900 max-w-[200px] sm:max-w-[320px]">
-            V2 Architecture RFC: Permission-Aware Hybrid RAG
+            Product Launch Specification: Q4 Release Plan
           </span>
           {state.saving ? (
             <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400">
@@ -218,11 +218,11 @@ export default function DocsDemo({
               compact ? "text-lg" : "text-xl sm:text-[26px]"
             }`}
           >
-            V2 Architecture RFC: Permission-Aware Hybrid RAG
+            Product Launch Specification: Q4 Release Plan
           </h2>
 
           <h4 className="mt-4 sm:mt-5 text-[13.5px] sm:text-[14.5px] font-bold text-zinc-900">
-            1. Security Context &amp; ACL Pre-Filtering
+            1. Workspace Access &amp; Launch Readiness
           </h4>
 
           {/* Floating Formatting Bubble Menu */}
@@ -245,13 +245,13 @@ export default function DocsDemo({
           )}
 
           <p className="mt-2 text-[12px] sm:text-[12.5px] leading-relaxed text-zinc-600">
-            All workspace chunks indexed into{" "}
+            All shared documents inside{" "}
             <strong className="font-semibold text-zinc-900">
-              Qdrant Vector DB
+              HQ Connect Spaces
             </strong>{" "}
             must{" "}
             <span
-              data-demo-target="doc-qdrant-span"
+              data-demo-target="doc-highlight-span"
               data-selected={state.selected ? "true" : "false"}
               className={`hq-doc-selection ${
                 state.boldApplied
@@ -261,30 +261,30 @@ export default function DocsDemo({
             >
               enforce mandatory tenant and channel boundaries
             </span>{" "}
-            before LLM retrieval:
+            before external link sharing:
           </p>
 
           {/* Bullet List with Smooth Non-Reflowing Collaborator Typing Line */}
           <ul className="mt-3 space-y-2.5 pl-4 text-[12px] sm:text-[12.5px] leading-relaxed text-zinc-700 list-disc">
             <li>
               <strong className="font-semibold text-zinc-900">
-                Tenant Isolation:
+                Team Scope:
               </strong>{" "}
-              Verified via API Gateway (
+              Verified per organization space (
               <code className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[10.5px] text-zinc-800">
-                x-tenant-id
+                workspace-scope
               </code>
-              ) and cached in Redis.
+              ) with instant sync across devices.
             </li>
 
             <li>
               <div>
                 <strong className="font-semibold text-zinc-900">
-                  Zero-Leakage Rule:
+                  Role Controls:
                 </strong>{" "}
-                Vector similarity executes after gRPC{" "}
+                Document sharing honors{" "}
                 <code className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[10.5px] text-zinc-800">
-                  AuthService (:50051)
+                  Owner / Admin
                 </code>
               </div>
               {/* Dedicated non-wrapping line so the collaborator caret glides forward without line-wrap jumps */}
@@ -328,7 +328,7 @@ export default function DocsDemo({
                   </span>
                 </div>
                 <p className="mt-1 text-[10.5px] text-zinc-600 leading-snug">
-                  Benchmarked p99 under 12ms with Redis ACL pre-filter.
+                  Approved for Thursday release cut with design team.
                 </p>
               </div>
             )}

@@ -25,7 +25,7 @@ const DEMO_CARDS = [
     title: "Video Meets",
     badge: "CORE",
     description:
-      "HD LiveKit video rooms with screen sharing, recording, and instant room chat.",
+      "HD video rooms with screen sharing, recording, and instant room chat.",
     href: "/services/meetings",
     Icon: Video,
     iconBoxClass: "bg-rose-50 text-[#DC2626] border-rose-200/70",
@@ -36,7 +36,7 @@ const DEMO_CARDS = [
     title: "Files",
     badge: "CORE",
     description:
-      "Centralized R2 cloud storage with folders, instant link permissions, and grid views.",
+      "Centralized cloud storage with folders, instant link permissions, and grid views.",
     href: "/services/filesharing",
     Icon: Folder,
     iconBoxClass: "bg-amber-50 text-amber-700 border-amber-200/70",
@@ -91,7 +91,7 @@ const DEMO_CARDS = [
     title: "Calendar",
     badge: "CORE",
     description:
-      "Unified team schedule with recurring LiveKit series and private date scratchpads.",
+      "Unified team schedule with recurring meeting series and private date scratchpads.",
     href: "/services/calendar",
     Icon: Calendar,
     iconBoxClass: "bg-orange-50 text-orange-700 border-orange-200/70",

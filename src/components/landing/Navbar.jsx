@@ -230,7 +230,7 @@ export default function Navbar() {
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                        Persistent channels, direct messages, LiveKit HD video rooms, and multiplayer docs in one flow.
+                        Persistent channels, direct messages, HD video rooms, and multiplayer docs in one flow.
                       </p>
                     </Link>
 
@@ -249,7 +249,7 @@ export default function Navbar() {
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                        Kanban boards, inline subtasks, R2 file sharing, and unified team calendars.
+                        Kanban boards, inline subtasks, cloud file sharing, and unified team calendars.
                       </p>
                     </Link>
 
@@ -396,7 +396,7 @@ export default function Navbar() {
                   Context-first collaboration
                 </h4>
                 <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
-                  Jump from a channel thread into a recorded HD video room or real-time Yjs doc without external links.
+                  Jump from a channel thread into a recorded HD video room or real-time collaborative doc without external links.
                 </p>
                 <div className="mt-4 pt-3 border-t border-zinc-200/80 flex items-center justify-between text-xs font-medium text-zinc-900">
                   <span>Explore video rooms</span>

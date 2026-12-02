@@ -51,7 +51,7 @@ const FILES = [
   },
   {
     id: "metrics",
-    name: "r2-usage-export.csv",
+    name: "team-usage-export.csv",
     ext: "CSV",
     extBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
     shared: false,
@@ -197,7 +197,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
       {state.copiedToast && (
         <div className="hq-pop absolute top-12 right-4 z-30 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-2.5 py-1 text-[10.5px] font-medium text-white shadow-lg">
           <Check size={11} className="text-emerald-400" />
-          Public R2 link copied
+          Shareable link copied
         </div>
       )}
 

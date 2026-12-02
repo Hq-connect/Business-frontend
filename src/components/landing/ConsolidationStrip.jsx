@@ -87,7 +87,7 @@ const REPLACED_STACK = [
     tool: "Zoom",
     friction: "External links and lost recordings",
     hqModule: "Meets",
-    hqTag: "LiveKit HD Rooms",
+    hqTag: "HD Video Rooms",
     hqOutcome:
       "Launch HD video rooms, screen shares, and recorded sessions straight from any channel or calendar.",
     HqIcon: Video,
@@ -97,7 +97,7 @@ const REPLACED_STACK = [
     tool: "Google Drive",
     friction: "Scattered folder permissions",
     hqModule: "Cloud Files",
-    hqTag: "R2 Cloud Storage",
+    hqTag: "Cloud Storage",
     hqOutcome:
       "Centralize design assets, contracts, and exports with instant workspace-scoped sharing.",
     HqIcon: Folder,
@@ -117,9 +117,9 @@ const REPLACED_STACK = [
     tool: "ChatGPT",
     friction: "Zero context on internal work",
     hqModule: "Ask HQ AI",
-    hqTag: "Permission-Aware RAG",
+    hqTag: "Contextual AI",
     hqOutcome:
-      "Query an assistant grounded in your own docs, tasks, and channels with strict tenant ACLs.",
+      "Query an assistant grounded in your own docs, tasks, and channels with strict workspace permissions.",
     HqIcon: Sparkles,
   },
 ];

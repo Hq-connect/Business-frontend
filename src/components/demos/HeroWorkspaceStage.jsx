@@ -101,14 +101,14 @@ const HERO_TABS = [
     id: "files",
     pillLabel: "Files",
     headerTitle: "Files",
-    headerBadge: "Cloud R2",
+    headerBadge: "Cloud Drive",
     Icon: Folder,
   },
   {
     id: "meets",
     pillLabel: "Meets",
     headerTitle: "Meets",
-    headerBadge: "LiveKit HD",
+    headerBadge: "HD Video",
     Icon: Video,
   },
 ];
@@ -318,13 +318,13 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
               </div>
               <div className="flex items-center gap-2 py-1 px-2">
                 <Lightbulb size={13} className="text-amber-500" />
-                <span className="truncate">Hybrid Vector Indexing</span>
+                <span className="truncate">Design System Guidelines</span>
               </div>
             </div>
 
             <div className="flex items-center gap-2 rounded-xl bg-[#F4F4F5] px-2.5 py-2 font-semibold text-zinc-950">
               <FileText size={13.5} className="shrink-0 text-zinc-500" />
-              <span className="truncate">V2 Architecture RFC: Permi...</span>
+              <span className="truncate">Product Launch Spec: Q4...</span>
             </div>
 
             <div className="flex items-center gap-2 px-2.5 py-1.5 text-zinc-600">
