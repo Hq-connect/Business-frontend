@@ -141,14 +141,13 @@ function DraggableBugCard({ isGhost = false, hover = false, withTarget = false }
   );
 }
 
-export default function TasksDemo({ active = true, compact = false, onCycleComplete }) {
+export default function TasksDemo({ active = true, compact = false }) {
   const { containerRef, cursor, state, resetting, paused } = useDemoTimeline({
     steps: STEPS,
     initialState: INITIAL_STATE,
     reducedMotionState: REDUCED_STATE,
     loopMs: 9400,
     active,
-    onCycleComplete,
   });
 
   const inProgressCount = state.dragPhase === "in_progress" ? 1 : 0;
