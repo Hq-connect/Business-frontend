@@ -144,6 +144,7 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex h-full w-full flex-col justify-between overflow-hidden bg-white px-5 sm:px-8 py-5 ${
         paused ? "hq-demo-paused" : ""
@@ -151,9 +152,9 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
     >
       {/* Top Centered Greeting + AI Prompt Bar + Quick Pills */}
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center pt-1">
-        <h3 className="text-xl sm:text-[25px] font-bold tracking-tight text-zinc-950">
+        <p className="text-xl sm:text-[25px] font-bold tracking-tight text-zinc-950">
           Good afternoon, Subham
-        </h3>
+        </p>
         <p className="mt-1 text-[12.5px] text-zinc-500">
           Ask anything or tell HQ Connect what you need
         </p>
@@ -174,13 +175,12 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
                   <span className="hq-input-caret" />
                 </span>
               ) : (
-                <span className="text-zinc-400">Ask HQ AI anything...</span>
+                <span className="text-zinc-500">Ask HQ AI anything...</span>
               )}
             </span>
           </div>
 
-          <button
-            type="button"
+          <span
             data-demo-target="home-ai-send"
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
               typedPrompt
@@ -189,18 +189,17 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
             }`}
           >
             <Send size={13} />
-          </button>
+          </span>
         </div>
 
         {/* 2 Rows of Quick Action Suggestion Pills */}
         <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-          <button
-            type="button"
+          <span
             data-demo-target="home-pill-summarize"
             className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-medium text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50"
           >
             Summarize my latest document
-          </button>
+          </span>
           <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-medium text-zinc-600">
             Create a task
           </span>
@@ -248,8 +247,7 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/90 bg-white px-3.5 py-2.5 shadow-2xs">
               <div className="flex items-center gap-2.5 min-w-0">
-                <button
-                  type="button"
+                <span
                   data-demo-target="home-work-check"
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
                     state.taskChecked
@@ -258,11 +256,11 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
                   }`}
                 >
                   {state.taskChecked && <Check size={10} strokeWidth={3} />}
-                </button>
+                </span>
                 <span
                   className={`truncate text-[12px] font-medium transition-colors ${
                     state.taskChecked
-                      ? "line-through text-zinc-400"
+                      ? "line-through text-zinc-500"
                       : "text-zinc-900"
                   }`}
                 >
@@ -296,7 +294,7 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
                   </span>
                   <span className="hidden sm:inline">Hq Connect</span>
                 </span>
-                <span className="font-mono text-[10.5px] text-zinc-400">
+                <span className="font-mono text-[10.5px] text-zinc-500">
                   Tomorrow
                 </span>
               </div>
@@ -336,17 +334,16 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
                 <p className="text-[12px] font-semibold text-zinc-800">
                   No meetings left today
                 </p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">
+                <p className="mt-0.5 text-[11px] text-zinc-500">
                   Meetings scheduled for today appear here.
                 </p>
-                <button
-                  type="button"
+                <span
                   data-demo-target="home-schedule-btn"
                   className="mt-2.5 inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-800 shadow-2xs hover:bg-zinc-50"
                 >
                   <Plus size={11} />
                   Schedule Meet
-                </button>
+                </span>
               </>
             )}
           </div>
@@ -384,7 +381,7 @@ export default function HomeOverviewDemo({ active = true, onCycleComplete }) {
                   <span className="rounded bg-zinc-100 px-1.5 py-0.2 text-[9.5px] font-medium text-zinc-600">
                     {doc.type}
                   </span>
-                  <span className="text-[9.5px] text-zinc-400">{doc.time}</span>
+                  <span className="text-[9.5px] text-zinc-500">{doc.time}</span>
                 </div>
               </div>
             </div>

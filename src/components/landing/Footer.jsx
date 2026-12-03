@@ -37,12 +37,12 @@ export default function Footer() {
               className="h-8 w-fit flex items-center"
               aria-label="HQ Connect home"
             >
-              <Logo />
+              <Logo decorative />
             </Link>
             <p className="text-sm text-zinc-500 leading-relaxed">
               Unified workspace for modern product teams.
             </p>
-            <div className="text-xs text-zinc-400 leading-relaxed space-y-0.5 pt-1">
+            <div className="text-xs text-zinc-500 leading-relaxed space-y-0.5 pt-1">
               <p>Copyright © {new Date().getFullYear()} HQ Connect Labs</p>
               <p>All rights reserved</p>
             </div>
@@ -99,10 +99,13 @@ export default function Footer() {
       </div>
 
       {/* Bottom Monumental Brand Watermark */}
-      <div className="w-full select-none pointer-events-none overflow-hidden flex justify-center items-end leading-none pb-4 sm:pb-8 pt-4">
-        <h2 className="font-extrabold uppercase tracking-tighter text-[14vw] sm:text-[15vw] xl:text-[16vw] leading-[0.8] whitespace-nowrap bg-gradient-to-b from-zinc-300/85 via-zinc-200/55 to-zinc-100/10 bg-clip-text text-transparent translate-y-0">
+      <div
+        aria-hidden="true"
+        className="w-full select-none pointer-events-none overflow-hidden flex justify-center items-end leading-none pb-4 sm:pb-8 pt-4"
+      >
+        <p className="font-extrabold uppercase tracking-tighter text-[14vw] sm:text-[15vw] xl:text-[16vw] leading-[0.8] whitespace-nowrap bg-gradient-to-b from-zinc-300/85 via-zinc-200/55 to-zinc-100/10 bg-clip-text text-transparent translate-y-0">
           HQ CONNECT
-        </h2>
+        </p>
       </div>
     </footer>
   );

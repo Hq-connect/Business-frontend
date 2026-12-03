@@ -46,7 +46,7 @@ export function useDemoTimeline({
   const prefersReduced = useReducedMotion();
   const containerRef = useRef(null);
   const onCompleteRef = useRef(onCycleComplete);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const [resetting, setResetting] = useState(false);
 
   useEffect(() => {

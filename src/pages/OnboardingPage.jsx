@@ -178,7 +178,7 @@ export default function OnboardingPage() {
     <div className="min-h-screen bg-white text-gray-900 flex flex-col justify-between relative overflow-hidden">
 
       {/* Main Content Area */}
-      <main className="relative z-10 flex-1 flex items-center justify-center pt-28 pb-16 px-4 sm:px-6">
+      <div className="relative z-10 flex-1 flex items-center justify-center pt-28 pb-16 px-4 sm:px-6">
         <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Column: Value proposition panel */}
@@ -236,7 +236,7 @@ export default function OnboardingPage() {
 
             {/* Live Subdomain Preview Card */}
             <div className="p-4 rounded-xl border border-zinc-200 bg-white/90 shadow-sm space-y-1.5 mt-2">
-              <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Live URL Preview</span>
+              <span className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Live URL Preview</span>
               <div className="flex items-center gap-2 font-mono text-xs text-zinc-800 bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 truncate">
                 <Globe size={14} className="text-zinc-500 flex-shrink-0" />
                 <span className="truncate">
@@ -320,7 +320,7 @@ export default function OnboardingPage() {
                         Back
                       </Button>
                     ) : (
-                      <span className="text-[11px] text-zinc-400">
+                      <span className="text-[11px] text-zinc-500">
                         Target URL: <strong className="text-zinc-700 font-mono">{formData.slug || "slug"}.hqconnect.xyz</strong>
                       </span>
                     )}
@@ -360,7 +360,7 @@ export default function OnboardingPage() {
           </motion.div>
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }

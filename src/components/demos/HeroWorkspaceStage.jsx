@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
@@ -42,12 +42,20 @@ import {
 } from "lucide-react";
 import Logo from "../mockup/Logo";
 import HomeOverviewDemo from "./HomeOverviewDemo";
-import TasksDemo from "./TasksDemo";
-import DocsDemo from "./DocsDemo";
-import ChatDemo from "./ChatDemo";
-import DriveDemo from "./DriveDemo";
-import MeetsDemo from "./MeetsDemo";
-import CalendarDemo from "./CalendarDemo";
+
+const loadTasksDemo = () => import("./TasksDemo");
+const loadDocsDemo = () => import("./DocsDemo");
+const loadChatDemo = () => import("./ChatDemo");
+const loadDriveDemo = () => import("./DriveDemo");
+const loadMeetsDemo = () => import("./MeetsDemo");
+const loadCalendarDemo = () => import("./CalendarDemo");
+
+const TasksDemo = lazy(loadTasksDemo);
+const DocsDemo = lazy(loadDocsDemo);
+const ChatDemo = lazy(loadChatDemo);
+const DriveDemo = lazy(loadDriveDemo);
+const MeetsDemo = lazy(loadMeetsDemo);
+const CalendarDemo = lazy(loadCalendarDemo);
 
 /* Exact Primary Rail items from HQ Connect Screenshots 1-7 */
 const PRIMARY_RAIL_MAIN = [
@@ -119,7 +127,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
     // Exact Screenshot 1: Home Secondary Sidebar
     return (
       <div className="flex flex-1 flex-col p-3 text-left">
-        <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
           Workspace
         </p>
         <div className="space-y-0.5 text-[12.5px]">
@@ -130,6 +138,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </div>
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => onSelectTab("tasks")}
             className="flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-zinc-500 hover:bg-zinc-50 cursor-pointer"
           >
@@ -143,6 +152,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </button>
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => onSelectTab("calendar")}
             className="flex w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-zinc-500 hover:bg-zinc-50 cursor-pointer"
           >
@@ -151,6 +161,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </button>
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => onSelectTab("docs")}
             className="flex w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-zinc-500 hover:bg-zinc-50 cursor-pointer"
           >
@@ -159,6 +170,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </button>
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => onSelectTab("chats")}
             className="flex w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-zinc-500 hover:bg-zinc-50 cursor-pointer"
           >
@@ -168,7 +180,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
         </div>
 
         <div className="mt-6 flex items-center justify-between px-2.5 pb-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Your Spaces
           </span>
           <Plus size={13} className="text-zinc-400" />
@@ -181,7 +193,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
               </span>
               <span>Platform Core</span>
             </span>
-            <span className="font-mono text-[9.5px] text-zinc-400">CORE</span>
+            <span className="font-mono text-[9.5px] text-zinc-500">CORE</span>
           </div>
           <div className="flex items-center justify-between rounded-xl px-2.5 py-1.5 text-zinc-600">
             <span className="inline-flex items-center gap-2.5">
@@ -190,7 +202,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
               </span>
               <span>Hq Connect</span>
             </span>
-            <span className="font-mono text-[9.5px] text-zinc-400">HQ</span>
+            <span className="font-mono text-[9.5px] text-zinc-500">HQ</span>
           </div>
         </div>
       </div>
@@ -216,7 +228,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
               <p className="truncate text-[12.5px] font-bold text-zinc-950 leading-none">
                 Hq Connect
               </p>
-              <p className="mt-1 font-mono text-[9.5px] text-zinc-400 leading-none">
+              <p className="mt-1 font-mono text-[9.5px] text-zinc-500 leading-none">
                 HQ
               </p>
             </div>
@@ -226,7 +238,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
 
         <div className="mb-3 h-px bg-zinc-100" />
 
-        <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
           Planning Views
         </p>
         <div className="space-y-0.5 text-[12.5px]">
@@ -245,7 +257,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </div>
         </div>
 
-        <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
           Quick Filters
         </p>
         <div className="space-y-0.5 text-[12px] text-zinc-500">
@@ -267,7 +279,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </div>
         </div>
 
-        <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
           Team &amp; Access
         </p>
         <div className="flex items-center justify-between px-3 py-1.5 text-[12px] text-zinc-500">
@@ -288,7 +300,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
     return (
       <div className="flex flex-1 flex-col text-left">
         <div className="flex items-center justify-between border-b border-zinc-100 px-4 py-2.5">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-zinc-400">
+          <span className="text-[10.5px] font-bold uppercase tracking-wider text-zinc-500">
             Docs
           </span>
           <div className="flex items-center gap-2 text-zinc-400">
@@ -298,8 +310,8 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
         </div>
 
         <div className="p-3">
-          <div className="mb-3 flex items-center gap-2 rounded-xl bg-[#F4F4F5] px-3 py-1.5 text-[11.5px] text-zinc-400">
-            <Search size={12} />
+          <div className="mb-3 flex items-center gap-2 rounded-xl bg-[#F4F4F5] px-3 py-1.5 text-[11.5px] text-zinc-600">
+            <Search size={12} className="text-zinc-400" />
             <span>Search docs...</span>
           </div>
 
@@ -346,7 +358,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
     // Exact Screenshot 4: Files Secondary Sidebar
     return (
       <div className="flex flex-1 flex-col p-3 text-left">
-        <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
           Files
         </p>
         <div className="space-y-0.5 text-[12.5px]">
@@ -376,7 +388,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
         {/* Top Sub-Header with Solid Black Circle + Button */}
         <div className="flex items-center justify-between border-b border-zinc-100 px-3.5 py-3">
           <div>
-            <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-400 leading-none">
+            <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-500 leading-none">
               Meets &amp; Calendar
             </p>
             <p className="mt-1 text-[11.5px] font-semibold text-zinc-900 leading-none">
@@ -389,12 +401,13 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
         </div>
 
         <div className="p-3">
-          <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Views
           </p>
           <div className="space-y-0.5 text-[12px]">
             <button
               type="button"
+              tabIndex={-1}
               onClick={() => onSelectTab("meets")}
               className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer ${
                 isMeets
@@ -414,6 +427,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
 
             <button
               type="button"
+              tabIndex={-1}
               onClick={() => onSelectTab("calendar")}
               className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer ${
                 !isMeets
@@ -445,11 +459,12 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
             </div>
           </div>
 
-          <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          <p className="mt-4 px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Quick Launch
           </p>
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => onSelectTab("meets")}
             className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-3 py-2 text-[12px] font-semibold text-zinc-900 shadow-2xs hover:bg-zinc-50 cursor-pointer"
           >
@@ -461,7 +476,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
           </button>
 
           <div className="mt-4 flex items-center justify-between px-2.5 pb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
               Up Next
             </span>
             <span className="font-mono text-[10px] font-semibold text-zinc-500">
@@ -474,14 +489,14 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
                 <Radio size={12} className="text-zinc-400" />
                 Design Crit
               </span>
-              <span className="font-mono text-[10px] text-zinc-400">4:00 PM</span>
+              <span className="font-mono text-[10px] text-zinc-500">4:00 PM</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-medium text-zinc-800">
                 <Radio size={12} className="text-zinc-400" />
                 Sprint Sync
               </span>
-              <span className="font-mono text-[10px] text-zinc-400">12:00 PM</span>
+              <span className="font-mono text-[10px] text-zinc-500">12:00 PM</span>
             </div>
           </div>
         </div>
@@ -492,7 +507,7 @@ function SecondarySidebarContent({ activeTab, onSelectTab }) {
   // Exact Screenshot 7: Chats Secondary Sidebar
   return (
     <div className="flex flex-1 flex-col p-3 text-left">
-      <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+      <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
         Chats
       </p>
       <div className="space-y-0.5 text-[12.5px]">
@@ -535,6 +550,18 @@ export default function HeroWorkspaceStage() {
   const HeaderIcon = currentMeta.Icon;
   const ActiveDemo = DEMO_BY_TAB[activeTab] || HomeOverviewDemo;
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      loadTasksDemo();
+      loadDocsDemo();
+      loadChatDemo();
+      loadDriveDemo();
+      loadMeetsDemo();
+      loadCalendarDemo();
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const advance = useCallback(() => {
     setActiveTab((prev) => {
       const idx = HERO_TABS.findIndex((t) => t.id === prev);
@@ -556,11 +583,12 @@ export default function HeroWorkspaceStage() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors cursor-pointer ${
                 isActive
                   ? "text-zinc-950"
-                  : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100/80"
+                  : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100/80"
               }`}
             >
               {isActive && (
@@ -574,7 +602,7 @@ export default function HeroWorkspaceStage() {
                 <Icon
                   size={14}
                   strokeWidth={2}
-                  className={isActive ? "text-[#DC2626]" : "text-zinc-400"}
+                  className={isActive ? "text-[#DC2626]" : "text-zinc-500"}
                 />
                 <span>{tab.pillLabel}</span>
               </span>
@@ -584,7 +612,10 @@ export default function HeroWorkspaceStage() {
       </div>
 
       {/* Exact HQ Connect Shell: #0A0A0A Dark Primary Rail + Pure White Secondary Sidebar + Main Canvas */}
-      <div className="hq-hero-rise overflow-hidden rounded-2xl border border-zinc-200/95 bg-white shadow-card-lg ring-1 ring-zinc-950/[0.04]">
+      <div
+        aria-hidden="true"
+        className="hq-hero-rise overflow-hidden rounded-2xl border border-zinc-200/95 bg-white shadow-card-lg ring-1 ring-zinc-950/[0.04]"
+      >
         <div className="flex h-[560px] sm:h-[620px] lg:h-[670px]">
           {/* 1. Primary Dark Icon Rail (#0A0A0A + All-White HQ Emblem + #1E1E22 Active Pill + #DC2626 Red Bar) */}
           <aside className="flex w-[58px] sm:w-[64px] shrink-0 flex-col items-center justify-between bg-[#0A0A0A] py-3.5 text-[#8E8E93]">
@@ -601,6 +632,7 @@ export default function HeroWorkspaceStage() {
                     <button
                       key={item.id}
                       type="button"
+                      tabIndex={-1}
                       onClick={() =>
                         setActiveTab(item.interactive ? item.id : item.targetTab)
                       }
@@ -629,6 +661,7 @@ export default function HeroWorkspaceStage() {
 
                 <button
                   type="button"
+                  tabIndex={-1}
                   onClick={() => setActiveTab("meets")}
                   className="flex w-[50px] flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[#8E8E93] hover:bg-white/[0.06] hover:text-zinc-200 cursor-pointer"
                 >
@@ -637,6 +670,7 @@ export default function HeroWorkspaceStage() {
                 </button>
                 <button
                   type="button"
+                  tabIndex={-1}
                   onClick={() => setActiveTab("meets")}
                   className="flex w-[50px] flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[#8E8E93] hover:bg-white/[0.06] hover:text-zinc-200 cursor-pointer"
                 >
@@ -681,7 +715,7 @@ export default function HeroWorkspaceStage() {
                 <span className="hidden sm:inline text-[12px] text-zinc-500">
                   Hq Connect
                 </span>
-                <span className="hidden sm:inline text-zinc-300">/</span>
+                <span className="hidden sm:inline text-zinc-500">/</span>
                 <span className="truncate text-[12.5px] font-bold text-zinc-950">
                   {currentMeta.headerTitle}
                 </span>
@@ -691,7 +725,7 @@ export default function HeroWorkspaceStage() {
               </div>
 
               {/* Center Quick-Jump Bar */}
-              <div className="hidden sm:flex w-64 lg:w-[340px] items-center justify-between rounded-xl bg-[#F4F4F5] px-3 py-1.5 text-[11.5px] text-zinc-400">
+              <div className="hidden sm:flex w-64 lg:w-[340px] items-center justify-between rounded-xl bg-[#F4F4F5] px-3 py-1.5 text-[11.5px] text-zinc-600">
                 <span className="inline-flex items-center gap-2 truncate">
                   <Search size={12.5} className="shrink-0 text-zinc-400" />
                   Jump to pages, boards, docs, or actions...
@@ -705,6 +739,7 @@ export default function HeroWorkspaceStage() {
               <div className="flex items-center gap-2.5 shrink-0">
                 <button
                   type="button"
+                  tabIndex={-1}
                   onClick={() => setActiveTab("meets")}
                   className="hidden lg:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-[11.5px] font-semibold text-zinc-800 hover:bg-zinc-50 cursor-pointer"
                 >
@@ -713,6 +748,7 @@ export default function HeroWorkspaceStage() {
                 </button>
                 <button
                   type="button"
+                  tabIndex={-1}
                   onClick={() => setActiveTab("calendar")}
                   className="hidden sm:flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 cursor-pointer"
                   aria-label="Open Calendar"
@@ -743,7 +779,9 @@ export default function HeroWorkspaceStage() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 bg-white"
                 >
-                  <ActiveDemo active onCycleComplete={advance} />
+                  <Suspense fallback={<div className="h-full w-full bg-white" />}>
+                    <ActiveDemo active onCycleComplete={advance} />
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </div>

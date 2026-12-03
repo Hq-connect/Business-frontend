@@ -119,6 +119,7 @@ export default function AiDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-white ${
         compact ? "h-[372px]" : "h-full"
@@ -149,9 +150,9 @@ export default function AiDemo({
             <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200/80 bg-zinc-50/70 shadow-2xs">
               <AiClusterMark size="lg" />
             </div>
-            <h4 className="text-[16px] font-bold tracking-tight text-zinc-950">
+            <p className="text-[16px] font-bold tracking-tight text-zinc-950">
               How can I help you today?
-            </h4>
+            </p>
             <p className="mt-1 max-w-xs text-[11.5px] text-zinc-500">
               Pick a starter to fill the input, grounded in your workspace docs and boards.
             </p>
@@ -238,8 +239,7 @@ export default function AiDemo({
               </div>
 
               <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-zinc-200/70">
-                <button
-                  type="button"
+                <span
                   data-demo-target="ai-sync-tasks"
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                     state.tasksSynced
@@ -255,7 +255,7 @@ export default function AiDemo({
                   ) : (
                     <span>Create 2 tasks in #HQ</span>
                   )}
-                </button>
+                </span>
                 <span className="font-mono text-[9.5px] text-zinc-400">
                   ACL verified
                 </span>
@@ -275,15 +275,14 @@ export default function AiDemo({
               <span className="text-zinc-400">Ask HQ AI anything...</span>
             )}
           </span>
-          <button
-            type="button"
+          <span
             data-demo-target="ai-send-btn"
             className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-lg transition-colors ${
               typed ? "bg-[#18181B] text-white" : "bg-zinc-200/80 text-zinc-400"
             }`}
           >
             <SendHorizontal size={12} />
-          </button>
+          </span>
         </div>
       </div>
 

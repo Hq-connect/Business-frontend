@@ -92,6 +92,7 @@ export default function OrgAdminDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col justify-between bg-white text-left ${
         compact ? "h-[372px]" : "h-full"
@@ -110,8 +111,7 @@ export default function OrgAdminDemo({
         </div>
 
         {/* Domain SSO Toggle */}
-        <button
-          type="button"
+        <span
           data-demo-target="org-sso-switch"
           className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10.5px] font-semibold text-zinc-800 shrink-0"
         >
@@ -127,7 +127,7 @@ export default function OrgAdminDemo({
           >
             <span className="h-3 w-3 rounded-full bg-white shadow-2xs" />
           </span>
-        </button>
+        </span>
       </div>
 
       {/* Body: Member Roles + Live Audit Log */}
@@ -182,8 +182,7 @@ export default function OrgAdminDemo({
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
+              <span
                 data-demo-target="org-alex-role"
                 className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-colors ${
                   state.alexAdmin
@@ -192,7 +191,7 @@ export default function OrgAdminDemo({
                 }`}
               >
                 {state.alexAdmin ? "Admin" : "Member"}
-              </button>
+              </span>
             </div>
 
             <div className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/60 px-3 py-2">

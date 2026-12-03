@@ -162,6 +162,7 @@ export default function TasksDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-white ${
         compact ? "h-[372px]" : "h-full"
@@ -331,14 +332,13 @@ export default function TasksDemo({
               ) : (
                 <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300/90 bg-white/60 py-8 px-3 text-center">
                   <p className="text-[11px] text-zinc-400">No issues in To Do</p>
-                  <button
-                    type="button"
+                  <span
                     data-demo-target="kanban-create-todo"
                     className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-800 hover:text-[#DC2626]"
                   >
                     <Plus size={11} />
                     Create issue
-                  </button>
+                  </span>
                 </div>
               )}
             </div>

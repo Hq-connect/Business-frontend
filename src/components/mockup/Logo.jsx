@@ -3,6 +3,7 @@ export default function Logo({
   iconOnly = false,
   light = false,
   allWhite = false,
+  decorative = false,
 }) {
   const ink = light || allWhite ? "#FFFFFF" : "#09090B";
   const spurInk = allWhite ? "#FFFFFF" : "#DC2626";
@@ -15,7 +16,8 @@ export default function Logo({
         viewBox="0 0 32 32"
         fill="none"
         className={className}
-        aria-label="HQ icon"
+        aria-hidden={decorative ? "true" : undefined}
+        aria-label={decorative ? undefined : "HQ icon"}
       >
         <rect x="0" y="0" width="7.5" height="32" fill={ink} />
         <rect x="7.5" y="11" width="11" height="7" fill={ink} />
@@ -34,7 +36,8 @@ export default function Logo({
       viewBox="0 0 196 36"
       fill="none"
       className={className}
-      aria-label="HQ Connect logo"
+      aria-hidden={decorative ? "true" : undefined}
+      aria-label={decorative ? undefined : "HQ Connect logo"}
     >
       <g transform="translate(0, 2)">
         <rect x="0" y="0" width="7.5" height="32" fill={ink} />

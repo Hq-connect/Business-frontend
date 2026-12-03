@@ -150,6 +150,7 @@ export default function SearchDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col justify-between bg-[radial-gradient(#e4e4e7_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-6 ${
         compact ? "h-[372px]" : "h-full"
@@ -204,9 +205,8 @@ export default function SearchDemo({
           {FILTERS.map((f) => {
             const isSelected = state.filterType === f;
             return (
-              <button
+              <span
                 key={f}
-                type="button"
                 data-demo-target={f === "Tasks" ? "search-filter-task" : undefined}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors shrink-0 ${
                   isSelected
@@ -215,7 +215,7 @@ export default function SearchDemo({
                 }`}
               >
                 {f}
-              </button>
+              </span>
             );
           })}
         </div>
@@ -259,8 +259,7 @@ export default function SearchDemo({
                     {item.badge}
                   </span>
                   {isTop && (
-                    <button
-                      type="button"
+                    <span
                       data-demo-target="search-open-top"
                       className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
                         state.openedTop
@@ -270,7 +269,7 @@ export default function SearchDemo({
                     >
                       <CornerDownLeft size={10} />
                       Open
-                    </button>
+                    </span>
                   )}
                 </div>
               </div>

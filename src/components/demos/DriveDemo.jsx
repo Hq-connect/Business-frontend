@@ -145,6 +145,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-white ${
         compact ? "h-[372px]" : "h-full"
@@ -172,8 +173,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
               <List size={11} />
               List
             </span>
-            <button
-              type="button"
+            <span
               data-demo-target="drive-grid-toggle"
               className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition-colors ${
                 state.viewMode === "grid"
@@ -183,7 +183,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
             >
               <LayoutGrid size={11} />
               Grid
-            </button>
+            </span>
           </div>
 
           <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2 py-1 text-[10.5px] font-medium text-white">
@@ -239,8 +239,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
                   </div>
 
                   <div className="col-span-2 flex justify-center">
-                    <button
-                      type="button"
+                    <span
                       data-demo-target={
                         file.id === "contract" ? "file-share-contract" : undefined
                       }
@@ -254,7 +253,7 @@ export default function DriveDemo({ active = true, compact = false, onCycleCompl
                       <span className="hidden sm:inline">
                         {isShared ? "Shared" : "Private"}
                       </span>
-                    </button>
+                    </span>
                   </div>
 
                   <div className="col-span-2 font-mono text-[10.5px] text-zinc-400">

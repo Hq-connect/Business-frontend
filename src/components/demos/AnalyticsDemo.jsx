@@ -120,6 +120,7 @@ export default function AnalyticsDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col justify-between bg-white text-left ${
         compact ? "h-[372px]" : "h-full"
@@ -147,21 +148,19 @@ export default function AnalyticsDemo({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
+          <span
             data-demo-target="analytics-cycle-toggle"
             className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-zinc-800"
           >
             {data.label}
-          </button>
-          <button
-            type="button"
+          </span>
+          <span
             data-demo-target="analytics-export-btn"
             className="inline-flex items-center gap-1 rounded-lg bg-[#09090B] px-2.5 py-1 text-[10.5px] font-semibold text-white"
           >
             <Download size={10.5} />
             <span className="hidden sm:inline">Export Report</span>
-          </button>
+          </span>
         </div>
       </div>
 

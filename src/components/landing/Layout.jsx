@@ -7,6 +7,12 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      const normalized = pathname === "/" ? "/" : pathname;
+      canonical.setAttribute("href", `https://www.hqconnect.xyz${normalized}`);
+    }
+
     if (hash) {
       const targetId = hash.slice(1);
       const rafId = requestAnimationFrame(() => {
@@ -38,7 +44,9 @@ export default function Layout() {
     <div className="min-h-screen bg-white">
       <ScrollToTop />
       <Navbar />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
       <Footer />
     </div>
   );

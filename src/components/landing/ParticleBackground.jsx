@@ -2,44 +2,136 @@ import { useEffect, useRef } from "react";
 
 /**
  * ParticleBackground
- * 
+ *
  * Interactive background inspired by Vitraga.com:
  * - Micro-dash particles scattered across the section container in a jittered grid
  * - Minimal, architectural monochrome palette (near-black / graphite with subtle opacity)
  * - Radial repulsion field responding instantly to cursor movement
  * - Elastic spring-damper physics returning dashes to their home position and orientation
- * - Positioned absolutely within the Hero + IntegrationStrip container
- * - Full retina / high-DPI support with 60fps requestAnimationFrame loop
+ * - Sleeps when particles are at rest or scrolled out of viewport for near-zero TBT
  */
-export default function ParticleBackground({ className = "absolute inset-0 pointer-events-none z-0 overflow-hidden" }) {
+export default function ParticleBackground({
+  className = "absolute inset-0 pointer-events-none z-0 overflow-hidden",
+}) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!container || !canvas) return undefined;
 
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
-    // Check reduced motion
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    let animationFrameId;
+    let animationFrameId = 0;
+    let isRunning = false;
+    let inView = true;
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
 
-    // Mouse state relative to container
     const mouse = {
       x: -1000,
       y: -1000,
       active: false,
-      radius: 140, // Repulsion zone
+      radius: 140,
     };
 
-    // Particle definition
     let particles = [];
+
+    const drawFrame = (stepPhysics) => {
+      ctx.clearRect(0, 0, width, height);
+
+      const radius = mouse.radius;
+      const radiusSq = radius * radius;
+      let maxMotion = 0;
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+
+        if (stepPhysics && !prefersReducedMotion) {
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq < radiusSq && distSq > 0) {
+              const dist = Math.sqrt(distSq);
+              const force = Math.pow(1 - dist / radius, 1.5) * 11;
+              const nx = dx / dist;
+              const ny = dy / dist;
+
+              p.vx += nx * force;
+              p.vy += ny * force;
+
+              const pushAngle = Math.atan2(dy, dx);
+              p.vAngle += (pushAngle - p.angle) * 0.08 * (1 - dist / radius);
+            }
+          }
+
+          const fx = (p.baseX - p.x) * 0.048;
+          const fy = (p.baseY - p.y) * 0.048;
+          p.vx = (p.vx + fx) * 0.86;
+          p.vy = (p.vy + fy) * 0.86;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const fa = (p.baseAngle - p.angle) * 0.04;
+          p.vAngle = (p.vAngle + fa) * 0.86;
+          p.angle += p.vAngle;
+
+          const motion =
+            Math.abs(p.vx) +
+            Math.abs(p.vy) +
+            Math.abs(p.vAngle) +
+            Math.abs(p.baseX - p.x) +
+            Math.abs(p.baseY - p.y) +
+            Math.abs(p.baseAngle - p.angle);
+          if (motion > maxMotion) maxMotion = motion;
+        }
+
+        const half = p.length * 0.5;
+        const dxLine = Math.cos(p.angle) * half;
+        const dyLine = Math.sin(p.angle) * half;
+
+        ctx.strokeStyle = p.strokeColor;
+        ctx.lineWidth = p.strokeWidth;
+        ctx.lineCap = "square";
+        ctx.beginPath();
+        ctx.moveTo(p.x - dxLine, p.y - dyLine);
+        ctx.lineTo(p.x + dxLine, p.y + dyLine);
+        ctx.stroke();
+      }
+
+      return maxMotion;
+    };
+
+    const renderLoop = () => {
+      if (!inView) {
+        isRunning = false;
+        animationFrameId = 0;
+        return;
+      }
+
+      const maxMotion = drawFrame(true);
+
+      if (!prefersReducedMotion && (mouse.active || maxMotion > 0.004)) {
+        animationFrameId = requestAnimationFrame(renderLoop);
+      } else {
+        isRunning = false;
+        animationFrameId = 0;
+      }
+    };
+
+    const wakeLoop = () => {
+      if (prefersReducedMotion || !inView || isRunning) return;
+      isRunning = true;
+      animationFrameId = requestAnimationFrame(renderLoop);
+    };
 
     const initParticles = () => {
       particles = [];
@@ -53,30 +145,25 @@ export default function ParticleBackground({ className = "absolute inset-0 point
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.setTransform(1, 0, 0, 1, 0, 0); // reset transform
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
 
-      // Grid spacing for uniform, airy distribution
       const stepX = 52;
       const stepY = 52;
       const cols = Math.ceil(width / stepX) + 1;
       const rows = Math.ceil(height / stepY) + 1;
 
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          // Add organic jitter
+      for (let i = 0; i < cols; i += 1) {
+        for (let j = 0; j < rows; j += 1) {
           const jitterX = (Math.random() - 0.5) * (stepX * 0.7);
           const jitterY = (Math.random() - 0.5) * (stepY * 0.7);
           const baseX = i * stepX + jitterX;
           const baseY = j * stepY + jitterY;
 
-          // Dash length: 4.5px to 7.5px, strokeWidth: ~1.2px
           const length = 4.5 + Math.random() * 3;
           const strokeWidth = 1.2 + Math.random() * 0.3;
           const baseAngle = (Math.random() - 0.5) * Math.PI;
-
-          // Sophisticated monochrome alphas (subtle near-black dashes)
-          const alpha = 0.16 + Math.random() * 0.22;
+          const alpha = (0.16 + Math.random() * 0.22).toFixed(3);
 
           particles.push({
             baseX,
@@ -90,15 +177,30 @@ export default function ParticleBackground({ className = "absolute inset-0 point
             vAngle: 0,
             length,
             strokeWidth,
-            alpha,
+            strokeColor: `rgba(9, 9, 11, ${alpha})`,
           });
         }
       }
+
+      drawFrame(false);
     };
 
     initParticles();
 
-    // Mouse listeners relative to container coordinates
+    let io = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView && mouse.active) {
+            wakeLoop();
+          }
+        },
+        { threshold: 0.01 }
+      );
+      io.observe(container);
+    }
+
     const handleMouseMove = (e) => {
       if (!container) return;
       const rect = container.getBoundingClientRect();
@@ -114,6 +216,7 @@ export default function ParticleBackground({ className = "absolute inset-0 point
         mouse.x = clientX - rect.left;
         mouse.y = clientY - rect.top;
         mouse.active = true;
+        wakeLoop();
       } else {
         mouse.active = false;
         mouse.x = -1000;
@@ -142,6 +245,7 @@ export default function ParticleBackground({ className = "absolute inset-0 point
         mouse.x = clientX - rect.left;
         mouse.y = clientY - rect.top;
         mouse.active = true;
+        wakeLoop();
       } else {
         mouse.active = false;
       }
@@ -158,7 +262,6 @@ export default function ParticleBackground({ className = "absolute inset-0 point
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("touchend", handleTouchEnd);
 
-    // ResizeObserver on container to guarantee exact dimensions
     let resizeObserver = null;
     if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(() => {
@@ -169,74 +272,9 @@ export default function ParticleBackground({ className = "absolute inset-0 point
       window.addEventListener("resize", initParticles);
     }
 
-    // Animation Loop
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      const radius = mouse.radius;
-      const radiusSq = radius * radius;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        if (!prefersReducedMotion) {
-          // Calculate distance to mouse
-          if (mouse.active) {
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
-            const distSq = dx * dx + dy * dy;
-
-            if (distSq < radiusSq && distSq > 0) {
-              const dist = Math.sqrt(distSq);
-              // Radial repulsion force
-              const force = Math.pow(1 - dist / radius, 1.5) * 11;
-              const nx = dx / dist;
-              const ny = dy / dist;
-
-              p.vx += nx * force;
-              p.vy += ny * force;
-
-              // Angular deflection towards push angle
-              const pushAngle = Math.atan2(dy, dx);
-              p.vAngle += (pushAngle - p.angle) * 0.08 * (1 - dist / radius);
-            }
-          }
-
-          // Spring return to home position (Hooke's law + damping)
-          const fx = (p.baseX - p.x) * 0.048;
-          const fy = (p.baseY - p.y) * 0.048;
-          p.vx = (p.vx + fx) * 0.86;
-          p.vy = (p.vy + fy) * 0.86;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          // Angular spring return to base orientation
-          const fa = (p.baseAngle - p.angle) * 0.04;
-          p.vAngle = (p.vAngle + fa) * 0.86;
-          p.angle += p.vAngle;
-        }
-
-        // Draw micro-dash
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.strokeStyle = `rgba(9, 9, 11, ${p.alpha})`;
-        ctx.lineWidth = p.strokeWidth;
-        ctx.lineCap = "square";
-        ctx.beginPath();
-        ctx.moveTo(-p.length / 2, 0);
-        ctx.lineTo(p.length / 2, 0);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (io) io.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("touchmove", handleTouchMove);
@@ -250,19 +288,9 @@ export default function ParticleBackground({ className = "absolute inset-0 point
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Subtle radial ambient vignette inspired by Vitraga */}
+    <div ref={containerRef} className={className} aria-hidden="true">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_0%,rgba(244,244,245,0.7),rgba(255,255,255,0))]" />
-      
-      {/* Interactive 2D Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="block w-full h-full"
-      />
+      <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );
 }

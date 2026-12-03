@@ -130,6 +130,7 @@ export default function ChatDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex bg-white ${
         compact ? "h-[372px]" : "h-full"
@@ -398,8 +399,7 @@ export default function ChatDemo({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
+                  <span
                     data-demo-target="chat-task-status-pill"
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition-colors ${
                       state.taskStatus === "in_progress"
@@ -417,7 +417,7 @@ export default function ChatDemo({
                     {state.taskStatus === "in_progress"
                       ? "In Progress"
                       : "To Do"}
-                  </button>
+                  </span>
                 </div>
 
                 <p className="mt-2.5 text-[12.5px] font-bold text-zinc-950">
@@ -495,8 +495,7 @@ export default function ChatDemo({
               <Terminal size={13} />
               <AtSign size={13} />
               <Smile size={13} />
-              <button
-                type="button"
+              <span
                 data-demo-target="chat-send-btn"
                 className={`flex h-6.5 w-6.5 items-center justify-center rounded-lg transition-colors ${
                   typed
@@ -505,7 +504,7 @@ export default function ChatDemo({
                 }`}
               >
                 <SendHorizontal size={12} />
-              </button>
+              </span>
             </div>
           </div>
           {!compact && (

@@ -39,7 +39,7 @@ export default function CTASection() {
               className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.035em] text-zinc-950 leading-[1.08]"
             >
               Bring your entire team into{" "}
-              <span className="text-zinc-400">one unified workspace.</span>
+              <span className="text-zinc-500">one unified workspace.</span>
             </motion.h2>
 
             <motion.p
@@ -82,7 +82,7 @@ export default function CTASection() {
                 <ArrowRight
                   size={15}
                   strokeWidth={2}
-                  className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
+                  className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
                 />
               </Link>
             </motion.div>

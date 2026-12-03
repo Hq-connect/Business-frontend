@@ -108,18 +108,18 @@ export default function ServiceDetailPage() {
           >
             <Link
               to="/"
-              className="text-zinc-400 hover:text-zinc-900 transition-colors"
+              className="text-zinc-500 hover:text-zinc-900 transition-colors"
             >
               Home
             </Link>
-            <span className="text-zinc-300">/</span>
+            <span className="text-zinc-400">/</span>
             <Link
               to="/#features"
-              className="text-zinc-400 hover:text-zinc-900 transition-colors"
+              className="text-zinc-500 hover:text-zinc-900 transition-colors"
             >
               Modules
             </Link>
-            <span className="text-zinc-300">/</span>
+            <span className="text-zinc-400">/</span>
             <span className="font-medium text-zinc-700">{title}</span>
           </motion.div>
 
@@ -195,7 +195,7 @@ export default function ServiceDetailPage() {
                 <ArrowRight
                   size={14}
                   strokeWidth={2}
-                  className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
+                  className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
                 />
               </Link>
             </motion.div>
@@ -299,7 +299,7 @@ export default function ServiceDetailPage() {
           >
             <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
               Everything built into{" "}
-              <span className="text-zinc-400">{title}</span>
+              <span className="text-zinc-500">{title}</span>
             </h2>
             <p className="mt-3.5 text-base text-zinc-500 leading-relaxed">
               {secondaryParagraph ||
@@ -315,7 +315,7 @@ export default function ServiceDetailPage() {
                 className="group relative flex flex-col gap-2.5 p-7 sm:p-8 text-left border-b border-zinc-200/80 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0 lg:[&:nth-child(-n+3)]:border-b lg:[&:nth-child(n+4)]:border-b-0 md:odd:border-r lg:odd:border-r-0 lg:border-r lg:[&:nth-child(3n)]:border-r-0 transition-colors hover:bg-zinc-50/50"
               >
                 <span className="pointer-events-none absolute left-0 top-8 h-5 w-[3px] rounded-r-full bg-zinc-200 group-hover:bg-[#DC2626] group-hover:h-8 transition-all duration-200" />
-                <span className="font-mono text-[10px] font-semibold text-zinc-400">
+                <span className="font-mono text-[10px] font-semibold text-zinc-500">
                   0{i + 1}
                 </span>
                 <h3 className="text-[15.5px] font-bold tracking-tight text-zinc-950">
@@ -364,7 +364,7 @@ export default function ServiceDetailPage() {
               <ArrowRight
                 size={14}
                 strokeWidth={2}
-                className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
+                className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all duration-150"
               />
             </Link>
           </motion.div>
@@ -383,13 +383,13 @@ export default function ServiceDetailPage() {
                 <ArrowLeft
                   size={16}
                   strokeWidth={2}
-                  className="text-zinc-400 group-hover:text-[#DC2626] group-hover:-translate-x-1 transition-all duration-200 shrink-0"
+                  className="text-zinc-500 group-hover:text-[#DC2626] group-hover:-translate-x-1 transition-all duration-200 shrink-0"
                 />
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-zinc-700 group-hover:border-zinc-300 group-hover:text-zinc-950 transition-colors">
                   <prevService.Icon size={17} strokeWidth={1.85} />
                 </span>
                 <div>
-                  <p className="text-[11px] font-medium text-zinc-400 mb-0.5">
+                  <p className="text-[11px] font-medium text-zinc-500 mb-0.5">
                     Previous module
                   </p>
                   <p className="text-base font-semibold text-zinc-800 group-hover:text-zinc-950 transition-colors">
@@ -407,7 +407,7 @@ export default function ServiceDetailPage() {
                 className="group flex items-center justify-end gap-4 py-8 sm:pl-8 hover:bg-zinc-50/60 transition-colors text-right"
               >
                 <div>
-                  <p className="text-[11px] font-medium text-zinc-400 mb-0.5">
+                  <p className="text-[11px] font-medium text-zinc-500 mb-0.5">
                     Next module
                   </p>
                   <p className="text-base font-semibold text-zinc-800 group-hover:text-zinc-950 transition-colors">
@@ -420,7 +420,7 @@ export default function ServiceDetailPage() {
                 <ArrowRight
                   size={16}
                   strokeWidth={2}
-                  className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                  className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-200 shrink-0"
                 />
               </Link>
             ) : (

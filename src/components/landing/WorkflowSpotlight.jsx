@@ -801,6 +801,7 @@ function WorkspaceBrandingStage({ active }) {
                 <button
                   key={th.id}
                   type="button"
+                  tabIndex={-1}
                   onClick={() => selectPreset(idx)}
                   title={th.modeLabel}
                   className={`h-4 w-4 rounded-full transition-transform cursor-pointer ${
@@ -834,6 +835,7 @@ function WorkspaceBrandingStage({ active }) {
                 >
                   <input
                     type="color"
+                    tabIndex={-1}
                     value={hex}
                     onChange={(e) => handleColorPick(field.key, e.target.value)}
                     className="absolute inset-0 cursor-pointer opacity-0"
@@ -1069,9 +1071,9 @@ function VelocityAuditStage({ active }) {
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Project Insights
             </p>
-            <h4 className="text-[14px] font-bold text-zinc-950">
+            <p className="text-[14px] font-bold text-zinc-950">
               Workflow Execution Velocity
-            </h4>
+            </p>
           </div>
           <span className="rounded-xl border border-emerald-200 bg-[#ECFDF5] px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-800">
             27 Issues · On Track
@@ -1210,7 +1212,7 @@ const SPOTLIGHT_CHAPTERS = [
 export default function WorkflowSpotlight() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
   const reduce = useReducedMotion();
 
@@ -1262,7 +1264,7 @@ export default function WorkflowSpotlight() {
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
             Your brand, your domain,{" "}
-            <span className="text-zinc-400">total workspace control.</span>
+            <span className="text-zinc-500">total workspace control.</span>
           </h2>
           <p className="mt-3.5 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
             Customize your workspace theme and logos, launch on a dedicated
@@ -1284,19 +1286,11 @@ export default function WorkflowSpotlight() {
               return (
                 <div
                   key={ch.id}
-                  onClick={() => setActiveIndex(idx)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveIndex(idx);
-                    }
-                  }}
-                  className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-[background-color,border-color,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none ${
+                  onClick={!isActive ? () => setActiveIndex(idx) : undefined}
+                  className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-[background-color,border-color,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
                       ? "border-zinc-200/95 bg-white shadow-card"
-                      : "border-transparent bg-transparent hover:bg-white/70 hover:border-zinc-200/60"
+                      : "border-transparent bg-transparent hover:bg-white/70 hover:border-zinc-200/60 cursor-pointer"
                   }`}
                 >
                   <span
@@ -1316,7 +1310,15 @@ export default function WorkflowSpotlight() {
                     />
                   )}
 
-                  <div className="flex items-start gap-3.5 pl-1">
+                  <button
+                    type="button"
+                    aria-expanded={isActive}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIndex(idx);
+                    }}
+                    className="flex w-full items-start gap-3.5 pl-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 rounded-lg"
+                  >
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
                         isActive
@@ -1330,7 +1332,7 @@ export default function WorkflowSpotlight() {
                     <div className="min-w-0 flex-1">
                       <span
                         className={`font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300 ${
-                          isActive ? "text-[#DC2626]" : "text-zinc-400"
+                          isActive ? "text-[#DC2626]" : "text-zinc-500"
                         }`}
                       >
                         {ch.tag}
@@ -1345,48 +1347,49 @@ export default function WorkflowSpotlight() {
                       >
                         {ch.title}
                       </h3>
+                    </div>
+                  </button>
 
-                      <div
-                        aria-hidden={!isActive}
-                        className={`grid transition-[grid-template-rows,opacity,margin] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive
-                            ? "grid-rows-[1fr] opacity-100 mt-2"
-                            : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
-                        }`}
-                      >
-                        <div className="min-h-0 overflow-hidden">
-                          <p className="text-[13.5px] text-zinc-500 leading-relaxed">
-                            {ch.summary}
-                          </p>
+                  <div
+                    aria-hidden={!isActive}
+                    inert={!isActive ? "" : undefined}
+                    className={`pl-[54px] grid transition-[grid-template-rows,opacity,margin] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? "grid-rows-[1fr] opacity-100 mt-2"
+                        : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
+                    }`}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="text-[13.5px] text-zinc-500 leading-relaxed">
+                        {ch.summary}
+                      </p>
 
-                          <ul className="mt-3 space-y-1.5">
-                            {ch.highlights.map((item) => (
-                              <li
-                                key={item}
-                                className="flex items-center gap-2 text-[12px] font-medium text-zinc-700"
-                              >
-                                <Check
-                                  size={12.5}
-                                  strokeWidth={2.5}
-                                  className="shrink-0 text-emerald-600"
-                                />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
+                      <ul className="mt-3 space-y-1.5">
+                        {ch.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-2 text-[12px] font-medium text-zinc-700"
+                          >
+                            <Check
+                              size={12.5}
+                              strokeWidth={2.5}
+                              className="shrink-0 text-emerald-600"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
 
-                          <div className="mt-3.5 pt-3 border-t border-zinc-100">
-                            <Link
-                              to={`/services/${ch.serviceSlug}`}
-                              tabIndex={isActive ? 0 : -1}
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-zinc-900 hover:text-[#DC2626] transition-colors"
-                            >
-                              <span>Learn more</span>
-                              <ArrowRight size={13} />
-                            </Link>
-                          </div>
-                        </div>
+                      <div className="mt-3.5 pt-2 border-t border-zinc-100">
+                        <Link
+                          to={`/services/${ch.serviceSlug}`}
+                          tabIndex={isActive ? 0 : -1}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex min-h-[28px] py-1 items-center gap-1.5 text-[12.5px] font-semibold text-zinc-900 hover:text-[#DC2626] transition-colors"
+                        >
+                          <span>Explore {ch.tag}</span>
+                          <ArrowRight size={13} />
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -1396,7 +1399,10 @@ export default function WorkflowSpotlight() {
           </div>
 
           {/* Right 7 Cols: Interactive Animated Stage */}
-          <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-zinc-200/95 bg-white shadow-card-lg ring-1 ring-zinc-950/[0.03]">
+          <div
+            aria-hidden="true"
+            className="lg:col-span-7 overflow-hidden rounded-2xl border border-zinc-200/95 bg-white shadow-card-lg ring-1 ring-zinc-950/[0.03]"
+          >
             <div className="flex h-11 items-center justify-between border-b border-zinc-200/80 bg-[#FAFAFA] px-4">
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5">
@@ -1409,7 +1415,7 @@ export default function WorkflowSpotlight() {
                 </span>
               </div>
 
-              <span className="font-mono text-[10px] text-zinc-400">
+              <span className="font-mono text-[10px] text-zinc-500">
                 {paused ? "Paused" : `0${activeIndex + 1} / 04`}
               </span>
             </div>

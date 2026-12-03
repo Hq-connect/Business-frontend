@@ -107,6 +107,7 @@ function MarqueeFeatureCard({ card, isClone = false }) {
   return (
     <div
       aria-hidden={isClone ? "true" : undefined}
+      inert={isClone ? "" : undefined}
       className="group relative w-[86vw] max-w-[520px] sm:w-[490px] lg:w-[520px] shrink-0 pr-6"
     >
       {/* Card Header Row (Exact Edworking layout: Icon + Title + CORE/AI Pill + Arrow) */}
@@ -130,7 +131,7 @@ function MarqueeFeatureCard({ card, isClone = false }) {
           <span
             className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider border ${
               isAi
-                ? "border-sky-200 bg-sky-50 text-sky-600"
+                ? "border-sky-200 bg-sky-50 text-sky-700"
                 : "border-zinc-200 bg-zinc-100/90 text-zinc-600"
             }`}
           >
@@ -138,7 +139,7 @@ function MarqueeFeatureCard({ card, isClone = false }) {
           </span>
           <ArrowRight
             size={13.5}
-            className="text-zinc-400 group-hover:translate-x-0.5 group-hover:text-zinc-900 transition-all"
+            className="text-zinc-500 group-hover:translate-x-0.5 group-hover:text-zinc-900 transition-all"
           />
         </div>
       </Link>
@@ -150,7 +151,9 @@ function MarqueeFeatureCard({ card, isClone = false }) {
 
       {/* Live Interactive Cursor-Animated Product Window */}
       <div className="relative overflow-hidden rounded-2xl border border-zinc-200/95 bg-white shadow-demo-frame transition-[border-color,box-shadow] duration-200 group-hover:border-zinc-300">
-        <DemoComponent compact active />
+        <div aria-hidden="true">
+          <DemoComponent compact active />
+        </div>
         <Link
           to={href}
           tabIndex={isClone ? -1 : 0}

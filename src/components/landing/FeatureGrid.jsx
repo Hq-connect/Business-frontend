@@ -90,7 +90,7 @@ export default function FeatureGrid() {
         >
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
             Built to replace sprawl,{" "}
-            <span className="text-zinc-400">engineered for daily speed.</span>
+            <span className="text-zinc-500">engineered for daily speed.</span>
           </h2>
           <p className="mt-3.5 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
             Every module shares one permission model, one search index, and one
@@ -126,7 +126,7 @@ export default function FeatureGrid() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-zinc-700 group-hover:border-zinc-300 group-hover:text-zinc-950 transition-colors shadow-2xs">
                     <Icon size={17} strokeWidth={1.85} />
                   </span>
-                  <span className="font-mono text-[9.5px] font-semibold tracking-wider text-zinc-400 group-hover:text-[#DC2626] transition-colors">
+                  <span className="font-mono text-[9.5px] font-semibold tracking-wider text-zinc-500 group-hover:text-[#DC2626] transition-colors">
                     {feature.tag}
                   </span>
                 </div>

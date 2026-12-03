@@ -99,7 +99,7 @@ export default function Navbar() {
             aria-label="HQ Connect home"
           >
             <div className="h-7 flex items-center transition-opacity duration-200 group-hover:opacity-80">
-              <Logo />
+              <Logo decorative />
             </div>
           </Link>
 
@@ -200,7 +200,7 @@ export default function Navbar() {
               {/* Left Column: Pillars */}
               <div className="w-full md:w-5/12 p-6 sm:p-7 bg-zinc-50/70 flex flex-col justify-between text-left">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-5">
                     Workspace Pillars
                   </p>
 
@@ -211,12 +211,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
+                        <p className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           Unified Collaboration
-                        </h4>
+                        </p>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -230,12 +230,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
+                        <p className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           Operations &amp; Execution
-                        </h4>
+                        </p>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -249,12 +249,12 @@ export default function Navbar() {
                       className="group block"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
+                        <p className="text-sm font-semibold text-zinc-900 group-hover:text-[#DC2626] transition-colors duration-150">
                           AI Intelligence &amp; Control
-                        </h4>
+                        </p>
                         <ArrowRight
                           size={14}
-                          className="text-zinc-400 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
+                          className="text-zinc-500 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all duration-150"
                         />
                       </div>
                       <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
@@ -274,7 +274,7 @@ export default function Navbar() {
               {/* Right Column: All 10 Services */}
               <div className="w-full md:w-7/12 p-6 sm:p-7 flex flex-col justify-between text-left">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-4">
                     All Workspace Modules
                   </p>
 
@@ -327,10 +327,10 @@ export default function Navbar() {
             className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-5xl bg-white/98 backdrop-blur-xl border border-zinc-200 shadow-card-lg rounded-2xl p-6 sm:p-7 overflow-hidden text-left"
           >
             <div className="flex items-center justify-between mb-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Built for every stage
               </p>
-              <span className="text-xs text-zinc-400">Provision your workspace in 60 seconds</span>
+              <span className="text-xs text-zinc-500">Provision your workspace in 60 seconds</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -342,9 +342,9 @@ export default function Navbar() {
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-red-50 text-[#DC2626] border border-red-200/70 mb-3">
                   For Startups
                 </span>
-                <h4 className="text-[15px] font-semibold text-zinc-900">
+                <p className="text-[15px] font-semibold text-zinc-900">
                   Zero tool sprawl
-                </h4>
+                </p>
                 <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
                   Skip stitching together Slack, Zoom, Notion, and Jira. Launch one workspace on your own subdomain.
                 </p>
@@ -362,9 +362,9 @@ export default function Navbar() {
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-zinc-200/70 text-zinc-800 mb-3">
                   For Scale-ups
                 </span>
-                <h4 className="text-[15px] font-semibold text-zinc-900">
+                <p className="text-[15px] font-semibold text-zinc-900">
                   Cross-team velocity
-                </h4>
+                </p>
                 <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
                   Keep engineering, product, and ops aligned with slash-command task creation and live sprint insights.
                 </p>
@@ -382,9 +382,9 @@ export default function Navbar() {
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-zinc-200/70 text-zinc-800 mb-3">
                   For Remote Teams
                 </span>
-                <h4 className="text-[15px] font-semibold text-zinc-900">
+                <p className="text-[15px] font-semibold text-zinc-900">
                   Context-first collaboration
-                </h4>
+                </p>
                 <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
                   Jump from a channel thread into a recorded HD video room or real-time collaborative doc without external links.
                 </p>

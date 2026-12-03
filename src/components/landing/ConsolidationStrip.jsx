@@ -18,36 +18,61 @@ import Logo from "../mockup/Logo";
 
 const AUTO_STEP_MS = 3200;
 
-/* Actual brand logos in crisp black-and-white monochrome */
-const BRAND_LOGO_URLS = {
-  communication: "https://img.icons8.com/ios-filled/50/18181b/slack-new.png",
-  tasks: "https://cdn.simpleicons.org/jira/18181b",
-  docs: "https://cdn.simpleicons.org/notion/18181b",
-  meetings: "https://cdn.simpleicons.org/zoom/18181b",
-  files: "https://cdn.simpleicons.org/googledrive/18181b",
-  calendar: "https://cdn.simpleicons.org/googlecalendar/18181b",
-  ai: "https://img.icons8.com/ios-filled/50/18181b/chatgpt.png",
-};
+/* Monochrome inline brand marks (zero external cookies or image waterfalls) */
+function BrandLogo({ id, isSelected }) {
+  const cls = `h-[17px] w-[17px] text-zinc-900 transition-opacity duration-200 ${
+    isSelected ? "opacity-100" : "opacity-65 group-hover:opacity-90"
+  }`;
 
-function BrandLogo({ id, label, isSelected, FallbackIcon }) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed || !BRAND_LOGO_URLS[id]) {
-    return <FallbackIcon size={16} className="text-zinc-800" />;
+  if (id === "communication") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+        <path d="M5.04 15.17a2.52 2.52 0 1 1-2.52-2.52h2.52v2.52zm1.27 0a2.52 2.52 0 1 1 5.04 0v6.31a2.52 2.52 0 1 1-5.04 0v-6.31zM8.83 5.04a2.52 2.52 0 1 1 2.52-2.52v2.52H8.83zm0 1.27a2.52 2.52 0 1 1 0 5.04H2.52a2.52 2.52 0 1 1 0-5.04h6.31zM18.96 8.83a2.52 2.52 0 1 1 2.52 2.52h-2.52V8.83zm-1.27 0a2.52 2.52 0 1 1-5.04 0V2.52a2.52 2.52 0 1 1 5.04 0v6.31zM15.17 18.96a2.52 2.52 0 1 1-2.52 2.52v-2.52h2.52zm0-1.27a2.52 2.52 0 1 1 0-5.04h6.31a2.52 2.52 0 1 1 0 5.04h-6.31z" />
+      </svg>
+    );
   }
-
+  if (id === "tasks") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+        <path d="M11.53 2c0 2.4 1.97 4.35 4.35 4.35h1.78v1.7c0 2.4 1.94 4.34 4.34 4.35V2.84a.84.84 0 0 0-.84-.84h-9.63zM6.77 6.8a4.36 4.36 0 0 0 4.34 4.34h1.8v1.72a4.36 4.36 0 0 0 4.34 4.34V7.63a.84.84 0 0 0-.83-.83H6.77zM2 11.6a4.35 4.35 0 0 0 4.35 4.35h1.78v1.72c0 2.4 1.94 4.34 4.35 4.35v-9.57a.85.85 0 0 0-.85-.85H2z" />
+      </svg>
+    );
+  }
+  if (id === "docs") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+        <path d="M4.46 4.21c.74.6 1.02.56 2.41.46l13.11-.79c.28 0 .05-.28-.05-.33L17.75 1.9c-.65-.51-1.53-.65-2.64-.56L2.42 2.27c-.46.04-.56.28-.37.46l2.41 1.48zm.79 3.06v13.81c0 .74.37 1.02 1.21.97l14.41-.83c.83-.05.93-.56.93-1.16V6.4c0-.6-.23-.93-.74-.88l-15.06.88c-.56.05-.75.37-.75.87zm14.23.69c.09.42 0 .83-.42.88l-.7.14v10.2c-.6.33-1.16.51-1.62.51-.74 0-.93-.23-1.48-.93l-4.55-7.14v6.91l1.44.33s0 .83-1.16.83l-3.2.19c-.09-.19 0-.65.33-.74l.83-.23V9.81l-1.16-.09c-.09-.42.14-1.02.79-1.07l3.43-.23 4.73 7.23V9.25l-1.21-.14c-.09-.51.28-.88.74-.93l3.2-.22z" />
+      </svg>
+    );
+  }
+  if (id === "meetings") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+        <path d="M4.5 6.5A2.5 2.5 0 0 0 2 9v6.2A2.8 2.8 0 0 0 4.8 18h9.7a1.5 1.5 0 0 0 1.5-1.5V10.3A3.8 3.8 0 0 0 12.2 6.5H4.5zm13 3.7 3.35-2.25A.8.8 0 0 1 22 8.6v6.8a.8.8 0 0 1-1.15.65L17.5 13.8V10.2z" />
+      </svg>
+    );
+  }
+  if (id === "files") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+        <path d="M8.7 3.5h6.6l6.7 11.6-3.3 5.4H5.3L2 15.1 8.7 3.5zm.9 2.3-4.7 8.1h4.9l4.7-8.1H9.6zm6 1 4.4 7.7-2.2 3.7H7.3l2.1-3.7h7.7l-1.5-2.7z" />
+      </svg>
+    );
+  }
+  if (id === "calendar") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true" className={cls}>
+        <rect x="3" y="4" width="18" height="17" rx="3" />
+        <path d="M3 9h18M8 2.5v3M16 2.5v3" strokeLinecap="round" />
+        <text x="12" y="17.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="8" fontWeight="700">31</text>
+      </svg>
+    );
+  }
   return (
-    <img
-      src={BRAND_LOGO_URLS[id]}
-      alt={`${label} logo`}
-      width={18}
-      height={18}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className={`h-[18px] w-[18px] object-contain grayscale transition-opacity duration-200 ${
-        isSelected ? "opacity-100" : "opacity-65 group-hover:opacity-90"
-      }`}
-    />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true" className={cls}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 6.2v11.6M6.9 9.1l10.2 5.8M17.1 9.1 6.9 14.9" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -131,7 +156,7 @@ const HUB_Y = 210;
 export default function ConsolidationStrip() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pausedByHover, setPausedByHover] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
   const reduce = useReducedMotion();
 
@@ -196,7 +221,7 @@ export default function ConsolidationStrip() {
         >
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
             Your team doesn&apos;t have a focus problem.{" "}
-            <span className="text-zinc-400">It has a tab problem.</span>
+            <span className="text-zinc-500">It has a tab problem.</span>
           </h2>
           <p className="mt-4 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
             Stop losing decisions across seven disconnected apps. HQ Connect
@@ -220,7 +245,7 @@ export default function ConsolidationStrip() {
                   7 Fragmented Tools
                 </span>
               </div>
-              <span className="font-mono text-[10.5px] text-zinc-400">
+              <span className="font-mono text-[10.5px] text-zinc-500">
                 {pausedByHover ? "Paused" : "Auto-consolidating"}
               </span>
             </div>
@@ -268,9 +293,7 @@ export default function ConsolidationStrip() {
                       >
                         <BrandLogo
                           id={item.id}
-                          label={item.tool}
                           isSelected={isSelected}
-                          FallbackIcon={item.HqIcon}
                         />
                       </span>
                       <div className="min-w-0">
@@ -287,14 +310,14 @@ export default function ConsolidationStrip() {
                           <span
                             className={`rounded px-1.5 py-0.2 text-[9.5px] font-medium transition-colors duration-200 ${
                               isSelected
-                                ? "bg-red-50 text-[#DC2626]"
-                                : "bg-zinc-100 text-zinc-400"
+                                ? "bg-red-50 text-red-700"
+                                : "bg-zinc-100 text-zinc-600"
                             }`}
                           >
                             Replaced
                           </span>
                         </div>
-                        <p className="truncate text-[11.5px] text-zinc-400">
+                        <p className="truncate text-[11.5px] text-zinc-600">
                           {item.friction}
                         </p>
                       </div>
@@ -381,7 +404,7 @@ export default function ConsolidationStrip() {
                     <Check size={12} strokeWidth={2.5} className="text-emerald-600" />
                     Built natively in HQ Connect
                   </span>
-                  <span className="font-mono text-[11px] text-zinc-400">
+                  <span className="font-mono text-[11px] text-zinc-500">
                     Replaces {activeItem.tool}
                   </span>
                 </div>
@@ -409,7 +432,7 @@ export default function ConsolidationStrip() {
                           <ActiveHqIcon size={18} />
                         </span>
                         <div>
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                             {activeItem.hqTag}
                           </p>
                           <h3 className="text-lg font-bold text-zinc-950 leading-tight">
@@ -428,7 +451,7 @@ export default function ConsolidationStrip() {
 
               {/* Spring-Animated Shared Data Layer Pills */}
               <div className="mt-4 pt-4 border-t border-zinc-100">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2.5">
                   Connected on one shared data layer
                 </p>
                 <div className="flex flex-wrap gap-1.5">

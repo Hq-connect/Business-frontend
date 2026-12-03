@@ -188,6 +188,7 @@ export default function CalendarDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-[#FAFAFA] p-3.5 gap-3 ${
         compact ? "h-[372px]" : "h-full"
@@ -209,9 +210,9 @@ export default function CalendarDemo({
               <span>Today</span>
               <ChevronRight size={12} className="text-zinc-400" />
             </div>
-            <h3 className="text-[16px] sm:text-[18px] font-bold tracking-tight text-zinc-950">
+            <p className="text-[16px] sm:text-[18px] font-bold tracking-tight text-zinc-950">
               December 2026
-            </h3>
+            </p>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-500">
               <Globe size={10} />
               asia/calcutta
@@ -232,14 +233,13 @@ export default function CalendarDemo({
               Add Event
             </span>
 
-            <button
-              type="button"
+            <span
               data-demo-target="cal-schedule-meet"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] px-3 py-1.5 text-[11px] font-semibold text-white shadow-2xs"
             >
               <Video size={12} />
               Schedule Meet
-            </button>
+            </span>
 
             {!compact && (
               <span className="hidden lg:flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-500">
@@ -362,9 +362,9 @@ export default function CalendarDemo({
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="text-[13.5px] font-bold text-zinc-950">
+                    <p className="text-[13.5px] font-bold text-zinc-950">
                       Wednesday, Dec 2
-                    </h4>
+                    </p>
                     <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[9.5px] font-semibold text-zinc-600">
                       Today
                     </span>
@@ -446,14 +446,13 @@ export default function CalendarDemo({
 
             <div className="mt-3 flex items-center justify-between pt-1">
               <span className="text-[10px] text-zinc-400">Private note</span>
-              <button
-                type="button"
+              <span
                 data-demo-target="cal-save-note"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] px-3 py-1.5 text-[11px] font-semibold text-white shadow-2xs"
               >
                 <Save size={11} />
                 Save Note
-              </button>
+              </span>
             </div>
           </div>
         )}

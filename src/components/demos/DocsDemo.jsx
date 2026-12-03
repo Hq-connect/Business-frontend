@@ -132,6 +132,7 @@ export default function DocsDemo({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-white ${
         compact ? "h-[372px]" : "h-full"
@@ -168,8 +169,7 @@ export default function DocsDemo({
             </span>
           </div>
           {compact ? (
-            <button
-              type="button"
+            <span
               data-demo-target="doc-margin-comment"
               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-medium transition-colors ${
                 state.commentOpen
@@ -179,7 +179,7 @@ export default function DocsDemo({
             >
               <MessageSquare size={11} />
               {state.commentOpen ? "1 Comment" : "Comment"}
-            </button>
+            </span>
           ) : (
             <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600">
               <Clock size={12} className="text-zinc-400" />
@@ -213,28 +213,27 @@ export default function DocsDemo({
             <FileText size={22} strokeWidth={1.75} />
           </div>
 
-          <h2
+          <p
             className={`font-bold tracking-tight text-zinc-950 leading-[1.15] ${
               compact ? "text-lg" : "text-xl sm:text-[26px]"
             }`}
           >
             Product Launch Specification: Q4 Release Plan
-          </h2>
+          </p>
 
-          <h4 className="mt-4 sm:mt-5 text-[13.5px] sm:text-[14.5px] font-bold text-zinc-900">
+          <p className="mt-4 sm:mt-5 text-[13.5px] sm:text-[14.5px] font-bold text-zinc-900">
             1. Workspace Access &amp; Launch Readiness
-          </h4>
+          </p>
 
           {/* Floating Formatting Bubble Menu */}
           {state.showToolbar && (
             <div className="hq-pop absolute top-[148px] left-16 z-30 flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 p-1 text-white shadow-xl">
-              <button
-                type="button"
+              <span
                 data-demo-target="doc-bubble-bold"
                 className="rounded px-1.5 py-0.5 hover:bg-zinc-800"
               >
                 <Bold size={12} />
-              </button>
+              </span>
               <span className="rounded px-1.5 py-0.5 text-zinc-300">
                 <Italic size={12} />
               </span>
@@ -304,8 +303,7 @@ export default function DocsDemo({
         {/* Right Margin Comment Button / Active Thread Card */}
         {!compact && (
           <div className="hidden lg:flex w-44 shrink-0 flex-col items-end pt-28 pl-4">
-            <button
-              type="button"
+            <span
               data-demo-target="doc-margin-comment"
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
                 state.commentOpen
@@ -315,7 +313,7 @@ export default function DocsDemo({
             >
               <MessageSquare size={11.5} />
               Comment
-            </button>
+            </span>
 
             {state.commentOpen && (
               <div className="hq-arrive mt-2 w-full rounded-xl border border-zinc-200 bg-zinc-50/90 p-2.5 text-left shadow-sm">

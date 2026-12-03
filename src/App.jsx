@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
-import OnboardingPage from "./pages/OnboardingPage";
-import ServiceDetailPage from "./pages/ServiceDetailPage";
 import Layout from "./components/landing/Layout";
 import InitialHandwritingLoader from "./components/landing/InitialHandwritingLoader";
+
+const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
+const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
 
 function App() {
   const [loadingDone, setLoadingDone] = useState(false);
@@ -20,13 +21,15 @@ function App() {
           onComplete={() => setLoadingDone(true)}
         />
       )}
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/onboard" element={<OnboardingPage />} />
-          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/onboard" element={<OnboardingPage />} />
+            <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 }

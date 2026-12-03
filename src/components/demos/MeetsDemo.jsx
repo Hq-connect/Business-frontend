@@ -89,6 +89,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       data-resetting={resetting ? "true" : "false"}
       className={`hq-demo-scene relative flex flex-col bg-white text-zinc-900 ${
         compact ? "h-[372px]" : "h-full"
@@ -131,8 +132,11 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
         {/* Tile 1: Active Speaker */}
         <div className="relative overflow-hidden rounded-xl border-2 border-emerald-500/70 bg-zinc-100 shadow-2xs">
           <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2.2&w=480&h=320&q=80"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2.2&w=240&h=180&q=75"
             alt="Elena Rostova"
+            width={240}
+            height={180}
+            decoding="async"
             loading="lazy"
             className="h-full w-full object-cover"
           />
@@ -190,8 +194,11 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
         {/* Tile 3: Teammate Video */}
         <div className="relative overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 shadow-2xs">
           <img
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2.2&w=480&h=320&q=80"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2.2&w=240&h=180&q=75"
             alt="David Park"
+            width={240}
+            height={180}
+            decoding="async"
             loading="lazy"
             className="h-full w-full object-cover"
           />
@@ -240,8 +247,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
             <Video size={14} />
           </span>
 
-          <button
-            type="button"
+          <span
             data-demo-target="meet-share-btn"
             className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               state.sharing
@@ -250,10 +256,9 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
             }`}
           >
             <MonitorUp size={14} />
-          </button>
+          </span>
 
-          <button
-            type="button"
+          <span
             data-demo-target="meet-record-btn"
             className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               state.recording
@@ -262,7 +267,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
             }`}
           >
             <CircleDot size={14} />
-          </button>
+          </span>
 
           <span className="mx-0.5 h-4 w-px bg-zinc-200" />
 
@@ -273,8 +278,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
             </span>
           </span>
 
-          <button
-            type="button"
+          <span
             data-demo-target="meet-chat-btn"
             className={`relative flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               state.chatToast
@@ -284,7 +288,7 @@ export default function MeetsDemo({ active = true, compact = false, onCycleCompl
           >
             <MessageSquare size={14} />
             <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#E84C24]" />
-          </button>
+          </span>
 
           <span className="mx-0.5 h-4 w-px bg-zinc-200" />
 
